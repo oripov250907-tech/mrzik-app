@@ -1,0 +1,4066 @@
+&lt;!DOCTYPE html&gt;
+
+&lt;html lang=&quot;ru&quot;&gt;
+
+&lt;head&gt;
+
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, viewport-fit=cover&quot; /&gt;
+
+    &lt;meta name=&quot;theme-color&quot; content=&quot;#007aff&quot; /&gt;
+
+  &lt;meta name=&quot;apple-mobile-web-app-capable&quot; content=&quot;yes&quot; /&gt;
+
+  &lt;meta name=&quot;apple-mobile-web-app-status-bar-style&quot; content=&quot;black-translucent&quot; /&gt;
+
+  &lt;meta name=&quot;apple-mobile-web-app-title&quot; content=&quot;Мой планер&quot; /&gt;
+
+  &lt;link rel=&quot;manifest&quot; href=&quot;manifest.json&quot; /&gt;
+
+  &lt;link rel=&quot;icon&quot; type=&quot;image/png&quot; sizes=&quot;192x192&quot; href=&quot;icon-192.png&quot; /&gt;
+
+  &lt;link rel=&quot;apple-touch-icon&quot; href=&quot;icon-192.png&quot; /&gt;
+
+  &lt;title&gt;Мой планер — РГСУ&lt;/title&gt;
+
+  &lt;script src=&quot;https://cdn.tailwindcss.com/3.4.17&quot;&gt;&lt;/script&gt;
+
+  &lt;script&gt;
+
+    tailwind.config = {
+
+      darkMode: &#39;class&#39;,
+
+      theme: {
+
+        extend: {
+
+          fontFamily: {
+
+            sans: [&#39;-apple-system&#39;, &#39;BlinkMacSystemFont&#39;, &#39;SF Pro Display&#39;, &#39;Inter&#39;, &#39;Segoe UI&#39;, &#39;Roboto&#39;, &#39;sans-serif&#39;],
+
+          },
+
+          colors: {
+
+            brand: {
+
+              50: &#39;#eff6ff&#39;,
+
+              100: &#39;#dbeafe&#39;,
+
+              500: &#39;#0a84ff&#39;,
+
+              600: &#39;#007aff&#39;,
+
+              700: &#39;#0056cc&#39;,
+
+            }
+
+          }
+
+        }
+
+      }
+
+    }
+
+  &lt;/script&gt;
+
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot; /&gt;
+
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin /&gt;
+
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot; /&gt;
+
+  &lt;script src=&quot;https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js&quot;&gt;&lt;/script&gt;
+
+  &lt;style&gt;
+
+    :root {
+
+      --spring: cubic-bezier(0.32, 0.72, 0, 1);
+
+      --spring-bounce: cubic-bezier(0.34, 1.45, 0.64, 1);
+
+      --glass-opacity: 0.62;
+
+      --glass-blur: 28px;
+
+      --glass-bg: rgba(255, 255, 255, var(--glass-opacity));
+
+      --glass-bg-strong: rgba(255, 255, 255, calc(var(--glass-opacity) + 0.16));
+
+      --glass-edge: rgba(15, 23, 42, 0.10);
+
+      --glass-specular: rgba(255, 255, 255, 0.85);
+
+      --glass-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.14), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
+
+    }
+
+
+
+    html.dark {
+
+      --glass-bg: rgba(28, 30, 38, var(--glass-opacity));
+
+      --glass-bg-strong: rgba(34, 37, 46, calc(var(--glass-opacity) + 0.16));
+
+      --glass-edge: rgba(255, 255, 255, 0.12);
+
+      --glass-specular: rgba(255, 255, 255, 0.24);
+
+      --glass-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55), 0 2px 8px -1px rgba(0, 0, 0, 0.3);
+
+    }
+
+
+
+    body {
+
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+
+      background:
+
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.26), transparent 42%),
+
+        radial-gradient(circle at 88% 18%, rgba(129, 140, 248, 0.24), transparent 44%),
+
+        radial-gradient(circle at 52% 88%, rgba(16, 185, 129, 0.16), transparent 48%),
+
+        #eef2f8;
+
+      background-attachment: fixed;
+
+      -webkit-tap-highlight-color: transparent;
+
+    }
+
+
+
+    html.dark body {
+
+      background:
+
+        radial-gradient(circle at 14% 12%, rgba(14, 165, 233, 0.22), transparent 44%),
+
+        radial-gradient(circle at 86% 20%, rgba(99, 102, 241, 0.22), transparent 44%),
+
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.12), transparent 48%),
+
+        #0b0d12;
+
+      background-attachment: fixed;
+
+    }
+
+
+
+    .liquid-glass {
+
+      background: var(--glass-bg);
+
+      backdrop-filter: blur(var(--glass-blur)) saturate(175%);
+
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(175%);
+
+      border: 1px solid var(--glass-edge);
+
+      box-shadow: inset 0 1px 0 0 var(--glass-specular), var(--glass-shadow);
+
+      transition: background 0.25s var(--spring), backdrop-filter 0.25s var(--spring), border-color 0.25s var(--spring);
+
+    }
+
+
+
+    .liquid-glass-strong {
+
+      background: var(--glass-bg-strong);
+
+      backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(185%);
+
+      -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(185%);
+
+      border: 1px solid var(--glass-edge);
+
+      box-shadow: inset 0 1px 0 0 var(--glass-specular), var(--glass-shadow);
+
+    }
+
+
+
+    .liquid-capsule { border-radius: 9999px; }
+
+
+
+    .ios-press {
+
+      transition: transform 0.28s var(--spring-bounce), background-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+
+    }
+
+    .ios-press:active { transform: scale(0.95); }
+
+
+
+    .ios-squircle { border-radius: 22px; }
+
+
+
+    .tab-view { animation: iosViewEnter 0.42s var(--spring) both; }
+
+    @keyframes iosViewEnter {
+
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+
+      to { opacity: 1; transform: translateY(0) scale(1); }
+
+    }
+
+
+
+    .island-pill { transition: transform 0.4s var(--spring-bounce), box-shadow 0.3s var(--spring); }
+
+    .island-pill:hover { transform: scale(1.025); }
+
+    .island-pill:active { transform: scale(0.96); }
+
+
+
+    #mobile-tab-indicator {
+
+      position: absolute;
+
+      top: 5px;
+
+      bottom: 5px;
+
+      border-radius: 9999px;
+
+      background: rgba(0, 122, 255, 0.14);
+
+      border: 1px solid rgba(0, 122, 255, 0.22);
+
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+
+      transition: transform 0.46s var(--spring), width 0.46s var(--spring);
+
+      pointer-events: none;
+
+    }
+
+    html.dark #mobile-tab-indicator {
+
+      background: rgba(10, 132, 255, 0.24);
+
+      border-color: rgba(10, 132, 255, 0.36);
+
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+    }
+
+
+
+    #task-seg-indicator {
+
+      position: absolute;
+
+      top: 4px;
+
+      bottom: 4px;
+
+      border-radius: 10px;
+
+      background: rgba(255, 255, 255, 0.92);
+
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+      transition: transform 0.4s var(--spring), width 0.4s var(--spring);
+
+      pointer-events: none;
+
+    }
+
+    html.dark #task-seg-indicator {
+
+      background: rgba(255, 255, 255, 0.14);
+
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+    }
+
+
+
+    #modal-backdrop { transition: opacity 0.28s var(--spring); }
+
+    #modal-box { animation: iosSheetUp 0.4s var(--spring) both; }
+
+    @keyframes iosSheetUp {
+
+      from { opacity: 0; transform: translateY(42px) scale(0.96); }
+
+      to { opacity: 1; transform: translateY(0) scale(1); }
+
+    }
+
+
+
+    .check-pop { animation: popIn 0.35s var(--spring-bounce); }
+
+    @keyframes popIn {
+
+      0% { transform: scale(0.75); }
+
+      60% { transform: scale(1.12); }
+
+      100% { transform: scale(1); }
+
+    }
+
+
+
+    input[type="range"].ios-slider {
+
+      -webkit-appearance: none;
+
+      appearance: none;
+
+      height: 6px;
+
+      border-radius: 9999px;
+
+      background: rgba(148, 163, 184, 0.35);
+
+      outline: none;
+
+    }
+
+    input[type="range"].ios-slider::-webkit-slider-thumb {
+
+      -webkit-appearance: none;
+
+      appearance: none;
+
+      width: 20px;
+
+      height: 20px;
+
+      border-radius: 50%;
+
+      background: #ffffff;
+
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+
+      cursor: pointer;
+
+      transition: transform 0.2s var(--spring-bounce);
+
+    }
+
+    input[type="range"].ios-slider::-webkit-slider-thumb:active { transform: scale(1.15); }
+
+
+
+    .uniform-toolbar { transition: background 0.25s var(--spring), border-color 0.25s var(--spring); }
+
+    .uniform-toolbar.scrolled {
+
+      background: var(--glass-bg-strong);
+
+      backdrop-filter: blur(calc(var(--glass-blur) + 8px)) saturate(190%);
+
+      -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 8px)) saturate(190%);
+
+      border-bottom: 1px solid var(--glass-edge);
+
+    }
+
+
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media (max-width: 767px) {
+
+      .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6.5rem); }
+
+    }
+
+  &lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body class=&quot;text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-300&quot;&gt;
+
+  &lt;div class=&quot;flex min-h-screen&quot;&gt;
+
+    &lt;!-- Desktop Edge-to-Edge Liquid Glass Sidebar --&gt;
+
+    &lt;aside class=&quot;hidden md:flex md:flex-col md:w-64 lg:w-72 liquid-glass border-y-0 border-l-0 p-5 shrink-0 sticky top-0 h-screen z-20&quot;&gt;
+
+      &lt;div class=&quot;flex items-center gap-3.5 mb-7 px-1&quot;&gt;
+
+        &lt;div class=&quot;w-11 h-11 rounded-[14px] bg-gradient-to-br from-[#0a84ff] via-[#2563eb] to-[#4f46e5] text-white flex items-center justify-center shadow-lg shadow-blue-500/30 ring-1 ring-white/40&quot;&gt;
+
+          &lt;i data-lucide=&quot;calendar-check-2&quot; class=&quot;w-5 h-5&quot;&gt;&lt;/i&gt;
+
+        &lt;/div&gt;
+
+        &lt;div&gt;
+
+          &lt;h1 class=&quot;font-bold text-base tracking-tight leading-tight&quot;&gt;Мой планер&lt;/h1&gt;
+
+          &lt;p class=&quot;text-[11px] text-slate-500 dark:text-slate-400&quot;&gt;РГСУ • iOS 27 Glass&lt;/p&gt;
+
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+
+
+      <nav class="space-y-1 flex-1" id="desktop-nav">
+
+        <button data-tab="today" class="nav-btn ios-press w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-medium">
+
+          <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+
+            <i data-lucide="sun" class="w-4 h-4"></i>
+
+          </span>
+
+          <span>Сегодня</span>
+
+        </button>
+
+        <button data-tab="schedule" class="nav-btn ios-press w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-medium">
+
+          <span class="w-7 h-7 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+
+          </span>
+
+          <span>Расписание</span>
+
+          <span id="sidebar-debts-badge" class="hidden ml-auto text-xs px-2 py-0.5 rounded-full bg-rose-500 text-white font-semibold shadow-sm">0</span>
+
+        </button>
+
+        <button data-tab="tasks" class="nav-btn ios-press w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-medium">
+
+          <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+
+            <i data-lucide="check-square" class="w-4 h-4"></i>
+
+          </span>
+
+          <span>Задачи</span>
+
+          <span id="sidebar-task-badge" class="ml-auto text-xs px-2 py-0.5 rounded-full bg-brand-600 text-white font-semibold shadow-sm">0</span>
+
+        </button>
+
+        <button data-tab="routine" class="nav-btn ios-press w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-medium">
+
+          <span class="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+
+            <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+
+          </span>
+
+          <span>Мой день</span>
+
+        </button>
+
+        <button data-tab="expenses" class="nav-btn ios-press w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-medium">
+
+          <span class="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+
+            <i data-lucide="wallet" class="w-4 h-4"></i>
+
+          </span>
+
+          <span>Расходы</span>
+
+        </button>
+
+        <button data-tab="notes" class="nav-btn ios-press w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-medium">
+
+          <span class="w-7 h-7 rounded-lg bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+
+            <i data-lucide="notebook-pen" class="w-4 h-4"></i>
+
+          </span>
+
+          <span>Заметки и привычки</span>
+
+        </button>
+
+      </nav>
+
+
+
+      <!-- iOS 27 Glass Transparency Slider -->
+
+      <div class="mb-3 p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.08]">
+
+        <div class="flex items-center justify-between text-[11px] font-medium text-slate-600 dark:text-slate-300 mb-2">
+
+          <span class="flex items-center gap-1.5">
+
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-600"></i>
+
+            Прозрачность стекла
+
+          </span>
+
+          <span id="glass-pct-label" class="tabular-nums text-slate-400">62%</span>
+
+        </div>
+
+        <input id="glass-slider-desktop" type="range" min="25" max="92" value="62" class="ios-slider w-full" />
+
+      </div>
+
+
+
+      <div class="pt-3 border-t border-black/[0.06] dark:border-white/[0.08] space-y-1">
+
+        <button id="btn-open-import-desktop" class="ios-press w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-black/[0.04] dark:hover:bg-white/[0.06]">
+
+          <i data-lucide="arrow-down-up" class="w-4 h-4 text-brand-600"></i>
+
+          <span>Импорт / Экспорт (.json, .ics)</span>
+
+        </button>
+
+        <button id="btn-theme-desktop" class="ios-press w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-black/[0.04] dark:hover:bg-white/[0.06]">
+
+          <span class="flex items-center gap-2.5">
+
+            <i data-lucide="moon" class="w-4 h-4 text-indigo-500"></i>
+
+            <span>Тёмная тема</span>
+
+          </span>
+
+          <span id="theme-status-label" class="text-[11px] px-2 py-0.5 rounded-full bg-black/[0.06] dark:bg-white/[0.1] text-slate-500 dark:text-slate-300">Выкл</span>
+
+        </button>
+
+      </div>
+
+    </aside>
+
+
+
+    <!-- Main Area -->
+
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Mobile Uniform Toolbar -->
+
+      <header id="mobile-toolbar" class="md:hidden uniform-toolbar sticky top-0 z-20 flex items-center justify-between px-4 py-3 border-b border-transparent">
+
+        <div class="flex items-center gap-2.5">
+
+          <div class="w-8 h-8 rounded-[10px] bg-gradient-to-br from-[#0a84ff] to-[#4f46e5] text-white flex items-center justify-center shadow-sm ring-1 ring-white/40">
+
+            <i data-lucide="calendar-check-2" class="w-4 h-4"></i>
+
+          </div>
+
+          <div>
+
+            <div class="font-bold text-sm leading-tight tracking-tight">Мой планер</div>
+
+            <div class="text-[11px] text-slate-500 dark:text-slate-400" id="mobile-subtitle">РГСУ</div>
+
+          </div>
+
+        </div>
+
+        <div class="flex items-center gap-1.5">
+
+          <button data-goto-tab="notes" aria-label="Заметки и привычки" class="goto-tab-btn ios-press w-9 h-9 rounded-full liquid-glass flex items-center justify-center text-violet-600 dark:text-violet-400">
+
+            <i data-lucide="notebook-pen" class="w-4 h-4"></i>
+
+          </button>
+
+          <button id="btn-open-settings-mobile" aria-label="Настройки стекла" class="ios-press w-9 h-9 rounded-full liquid-glass flex items-center justify-center text-slate-700 dark:text-slate-200">
+
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+
+          </button>
+
+          <button id="btn-open-import-mobile" aria-label="Импорт и экспорт" class="ios-press w-9 h-9 rounded-full liquid-glass flex items-center justify-center text-slate-700 dark:text-slate-200">
+
+            <i data-lucide="arrow-down-up" class="w-4 h-4"></i>
+
+          </button>
+
+          <button id="btn-theme-mobile" aria-label="Переключить тему" class="ios-press w-9 h-9 rounded-full liquid-glass flex items-center justify-center text-slate-700 dark:text-slate-200">
+
+            <i data-lucide="moon" class="w-4 h-4"></i>
+
+          </button>
+
+        </div>
+
+      </header>
+
+
+
+      <!-- Content -->
+
+      <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-4 md:px-8 md:py-7 safe-bottom">
+
+        <!-- Dynamic Island / Live Activity Pill -->
+
+        <div class="flex justify-center mb-5">
+
+          <button id="dynamic-island" class="island-pill bg-slate-950 dark:bg-black text-white px-4 py-2 rounded-full shadow-xl ring-1 ring-white/15 flex items-center gap-3 max-w-full">
+
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0 animate-pulse"></span>
+
+            <span id="island-text" class="text-xs font-medium tracking-tight truncate">Сегодня: проверка статуса…</span>
+
+            <span id="island-pct" class="text-[11px] font-bold text-blue-400 tabular-nums shrink-0">0%</span>
+
+          </button>
+
+        </div>
+
+
+
+        <!-- View: Today -->
+
+        <section id="view-today" class="tab-view space-y-5">
+
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+
+            <div>
+
+              <p class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-blue-400" id="today-weekday">Вторник</p>
+
+              <h2 class="text-3xl md:text-4xl font-bold tracking-tight mt-0.5" id="today-date-title">Сегодня</h2>
+
+            </div>
+
+            <div class="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 liquid-glass px-3.5 py-2 rounded-full w-fit">
+
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-600 dark:text-blue-400"></i>
+
+              <span id="today-summary-text">0 пар • 0 задач</span>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- Compact Daily Snapshot Grid -->
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+
+            <button data-goto-tab="routine" class="goto-tab-btn ios-press liquid-glass ios-squircle p-3.5 text-left">
+
+              <div class="flex items-center justify-between mb-1.5">
+
+                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+
+                  <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+
+                </span>
+
+                <span id="snap-prayers-val" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">0/5</span>
+
+              </div>
+
+              <div class="text-xs font-semibold">Молитвы</div>
+
+              <div class="text-[10px] text-slate-500 dark:text-slate-400">на сегодня</div>
+
+            </button>
+
+
+
+            <button data-goto-tab="expenses" class="goto-tab-btn ios-press liquid-glass ios-squircle p-3.5 text-left">
+
+              <div class="flex items-center justify-between mb-1.5">
+
+                <span class="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+
+                  <i data-lucide="wallet" class="w-4 h-4"></i>
+
+                </span>
+
+                <span id="snap-expenses-val" class="text-xs font-bold text-rose-600 dark:text-rose-400 tabular-nums">0</span>
+
+              </div>
+
+              <div class="text-xs font-semibold">Расходы</div>
+
+              <div class="text-[10px] text-slate-500 dark:text-slate-400">за сегодня</div>
+
+            </button>
+
+
+
+            <button data-goto-tab="routine" class="goto-tab-btn ios-press liquid-glass ios-squircle p-3.5 text-left">
+
+              <div class="flex items-center justify-between mb-1.5">
+
+                <span class="w-7 h-7 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+
+                  <i data-lucide="smartphone" class="w-4 h-4"></i>
+
+                </span>
+
+                <span id="snap-screen-val" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">0ч 0м</span>
+
+              </div>
+
+              <div class="text-xs font-semibold">Экран</div>
+
+              <div class="text-[10px] text-slate-500 dark:text-slate-400" id="snap-screen-limit">лимит 4ч</div>
+
+            </button>
+
+
+
+            <button data-goto-tab="routine" class="goto-tab-btn ios-press liquid-glass ios-squircle p-3.5 text-left">
+
+              <div class="flex items-center justify-between mb-1.5">
+
+                <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+
+                  <i data-lucide="shirt" class="w-4 h-4"></i>
+
+                </span>
+
+                <span class="text-[10px] font-semibold text-amber-600 dark:text-amber-400" id="snap-outfit-day">Вт</span>
+
+              </div>
+
+              <div class="text-xs font-semibold">Образ дня</div>
+
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate" id="snap-outfit-text">Не задано</div>
+
+            </button>
+
+          </div>
+
+
+
+          <!-- Study Debts Snapshot Banner -->
+
+          <div id="today-debts-banner" class="hidden liquid-glass ios-squircle p-4 border-l-4 border-l-rose-500 flex flex-wrap items-center justify-between gap-3">
+
+            <div class="flex items-center gap-3 min-w-0">
+
+              <span class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+
+                <i data-lucide="alert-circle" class="w-4 h-4"></i>
+
+              </span>
+
+              <div class="min-w-0">
+
+                <div class="text-sm font-semibold tracking-tight" id="today-debts-title">Учебные долги</div>
+
+                <div class="text-xs text-slate-500 dark:text-slate-400 truncate" id="today-debts-sub">0 пропусков • 0 несданных практик</div>
+
+              </div>
+
+            </div>
+
+            <button id="btn-today-open-debts" class="ios-press px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-500 hover:bg-rose-600 text-white shadow-sm shrink-0">Открыть</button>
+
+          </div>
+
+
+
+          <!-- Progress glass card -->
+
+          <div class="liquid-glass ios-squircle p-5">
+
+            <div class="flex items-center justify-between mb-2.5">
+
+              <span class="text-sm font-semibold tracking-tight">Прогресс задач на день</span>
+
+              <span class="text-sm font-bold text-brand-600 dark:text-blue-400 tabular-nums" id="today-progress-pct">0%</span>
+
+            </div>
+
+            <div class="w-full h-3 bg-black/[0.06] dark:bg-white/[0.08] rounded-full overflow-hidden p-[2px]">
+
+              <div id="today-progress-bar" class="h-full bg-gradient-to-r from-[#0a84ff] to-[#34c759] rounded-full transition-all duration-500" style="width: 0%; transition-timing-function: var(--spring);"></div>
+
+            </div>
+
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2.5" id="today-progress-caption">Добавьте задачи или отметьте выполненные.</p>
+
+          </div>
+
+
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+            <!-- Today's Classes -->
+
+            <div class="liquid-glass ios-squircle p-5 flex flex-col">
+
+              <div class="flex items-center justify-between mb-4">
+
+                <h3 class="font-semibold text-base tracking-tight flex items-center gap-2">
+
+                  <span class="w-7 h-7 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+
+                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+
+                  </span>
+
+                  Пары сегодня
+
+                </h3>
+
+                <button data-goto-tab="schedule" class="goto-tab-btn ios-press text-xs font-semibold text-brand-600 dark:text-blue-400 px-2.5 py-1 rounded-full hover:bg-blue-500/10">Всё расписание</button>
+
+              </div>
+
+              <div id="today-classes-list" class="space-y-2.5 flex-1"></div>
+
+              <p class="mt-3.5 pt-3 border-t border-black/[0.06] dark:border-white/[0.08] text-[11px] text-slate-500 dark:text-slate-400">
+
+                Пример расписания — замените на свои пары или загрузите JSON/ICS.
+
+              </p>
+
+            </div>
+
+
+
+            <!-- Today's Quick Tasks -->
+
+            <div class="liquid-glass ios-squircle p-5 flex flex-col">
+
+              <div class="flex items-center justify-between mb-4">
+
+                <h3 class="font-semibold text-base tracking-tight flex items-center gap-2">
+
+                  <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+
+                    <i data-lucide="list-todo" class="w-4 h-4"></i>
+
+                  </span>
+
+                  Задачи на сегодня
+
+                </h3>
+
+                <button data-goto-tab="tasks" class="goto-tab-btn ios-press text-xs font-semibold text-brand-600 dark:text-blue-400 px-2.5 py-1 rounded-full hover:bg-blue-500/10">Все задачи</button>
+
+              </div>
+
+
+
+              <form id="quick-task-form" class="flex gap-2 mb-4">
+
+                <input id="quick-task-input" type="text" placeholder="Новая задача..." class="flex-1 min-w-0 px-4 py-2.5 rounded-full text-sm bg-black/[0.04] dark:bg-white/[0.07] border border-black/[0.06] dark:border-white/[0.1] focus:outline-none focus:ring-2 focus:ring-brand-500/50 transition-all" />
+
+                <button type="submit" class="ios-press px-4 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shrink-0 shadow-md shadow-blue-500/25 flex items-center gap-1.5">
+
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+
+                  <span class="hidden sm:inline">Добавить</span>
+
+                </button>
+
+              </form>
+
+
+
+              <div id="today-tasks-list" class="space-y-2 flex-1"></div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+
+        <!-- View: Schedule -->
+
+        <section id="view-schedule" class="tab-view hidden space-y-5">
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+            <div>
+
+              <h2 class="text-3xl font-bold tracking-tight">Расписание РГСУ</h2>
+
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Стартовый пример — редактируйте вручную или импортируйте JSON / ICS</p>
+
+            </div>
+
+            <div class="flex items-center gap-2">
+
+              <button id="btn-export-ics" class="ios-press px-3.5 py-2 rounded-full text-xs font-semibold liquid-glass flex items-center gap-1.5">
+
+                <i data-lucide="download" class="w-3.5 h-3.5 text-brand-600"></i>
+
+                <span>Скачать .ics</span>
+
+              </button>
+
+              <button id="btn-add-lesson" class="ios-press px-4 py-2 rounded-full text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-blue-500/25 flex items-center gap-1.5">
+
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+
+                <span>Добавить пару</span>
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- Sub-tabs inside Schedule -->
+
+          <div class="flex gap-1.5 p-1 rounded-[14px] liquid-glass w-fit max-w-full overflow-x-auto no-scrollbar">
+
+            <button data-sched-sub="timetable" class="sched-sub-btn ios-press shrink-0 px-3.5 py-1.5 rounded-[10px] text-xs font-semibold transition-all">Пары недели</button>
+
+            <button data-sched-sub="missed" class="sched-sub-btn ios-press shrink-0 px-3.5 py-1.5 rounded-[10px] text-xs font-semibold transition-all flex items-center gap-1.5">
+
+              <span>Лекции и темы</span>
+
+              <span id="sub-missed-count" class="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold">0</span>
+
+            </button>
+
+            <button data-sched-sub="practices" class="sched-sub-btn ios-press shrink-0 px-3.5 py-1.5 rounded-[10px] text-xs font-semibold transition-all flex items-center gap-1.5">
+
+              <span>Практики</span>
+
+              <span id="sub-practices-count" class="text-[10px] px-1.5 py-0.2 rounded-full bg-rose-500/20 text-rose-700 dark:text-rose-300 font-bold">0</span>
+
+            </button>
+
+          </div>
+
+
+
+          <!-- Sub-view 1: Weekly timetable -->
+
+          <div id="sched-panel-timetable" class="space-y-4">
+
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="day-pills"></div>
+
+            <div id="schedule-lessons-list" class="space-y-3"></div>
+
+          </div>
+
+
+
+          <!-- Sub-view 2: Missed / Unwritten Lectures -->
+
+          <div id="sched-panel-missed" class="hidden space-y-4">
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+
+              <p class="text-xs text-slate-500 dark:text-slate-400">Отмечайте пропущенные лекции, темы дня и конспекты, которые нужно дописать</p>
+
+              <button id="btn-add-missed" class="ios-press px-4 py-2 rounded-full text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-sm flex items-center gap-1.5 w-fit">
+
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+
+                <span>Записать лекцию / пропуск</span>
+
+              </button>
+
+            </div>
+
+            <div id="missed-lectures-list" class="space-y-2.5"></div>
+
+          </div>
+
+
+
+          <!-- Sub-view 3: Unsubmitted Practices -->
+
+          <div id="sched-panel-practices" class="hidden space-y-4">
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+
+              <p class="text-xs text-slate-500 dark:text-slate-400">Список практических, лабораторных и семинарских работ, которые нужно сдать</p>
+
+              <button id="btn-add-practice" class="ios-press px-4 py-2 rounded-full text-xs font-semibold bg-rose-500 hover:bg-rose-600 text-white shadow-sm flex items-center gap-1.5 w-fit">
+
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+
+                <span>Добавить практику</span>
+
+              </button>
+
+            </div>
+
+            <div id="practices-list" class="space-y-2.5"></div>
+
+          </div>
+
+        </section>
+
+
+
+        <!-- View: Tasks -->
+
+        <section id="view-tasks" class="tab-view hidden space-y-5">
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+            <div>
+
+              <h2 class="text-3xl font-bold tracking-tight">Задачи и дедлайны</h2>
+
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" id="tasks-counter-subtitle">0 активных задач</p>
+
+            </div>
+
+            <button id="btn-open-task-modal" class="ios-press px-4 py-2 rounded-full text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-blue-500/25 flex items-center justify-center gap-1.5">
+
+              <i data-lucide="plus" class="w-4 h-4"></i>
+
+              <span>Новая задача</span>
+
+            </button>
+
+          </div>
+
+
+
+          <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+
+            <div id="task-segmented" class="relative inline-flex p-1 rounded-[14px] liquid-glass">
+
+              <div id="task-seg-indicator"></div>
+
+              <button data-filter="all" class="task-filter-btn relative z-10 px-4 py-1.5 rounded-[10px] text-xs font-semibold transition-colors">Все</button>
+
+              <button data-filter="active" class="task-filter-btn relative z-10 px-4 py-1.5 rounded-[10px] text-xs font-semibold transition-colors">В работе</button>
+
+              <button data-filter="done" class="task-filter-btn relative z-10 px-4 py-1.5 rounded-[10px] text-xs font-semibold transition-colors">Готово</button>
+
+            </div>
+
+            <div class="relative flex-1 w-full max-w-sm">
+
+              <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+              <input id="task-search-input" type="text" placeholder="Поиск по названию или предмету..." class="w-full pl-10 pr-4 py-2.5 rounded-full text-xs liquid-glass focus:outline-none focus:ring-2 focus:ring-brand-500/40" />
+
+            </div>
+
+          </div>
+
+
+
+          <div id="all-tasks-list" class="space-y-2.5"></div>
+
+        </section>
+
+
+
+        <!-- View: Routine (Prayers + Outfits + Screen Time) -->
+
+        <section id="view-routine" class="tab-view hidden space-y-5">
+
+          <div>
+
+            <h2 class="text-3xl font-bold tracking-tight">Мой день</h2>
+
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ежедневные молитвы, образ по дням недели и контроль экранного времени</p>
+
+          </div>
+
+
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+            <!-- Daily Prayers -->
+
+            <div class="liquid-glass ios-squircle p-5">
+
+              <div class="flex items-center justify-between mb-3">
+
+                <h3 class="font-semibold text-base tracking-tight flex items-center gap-2">
+
+                  <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+
+                    <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+
+                  </span>
+
+                  Ежедневные молитвы
+
+                </h3>
+
+                <button id="btn-reset-prayers" class="ios-press text-[11px] font-semibold text-slate-500 hover:text-brand-600 px-2.5 py-1 rounded-full bg-black/[0.04] dark:bg-white/[0.06]">Сбросить день</button>
+
+              </div>
+
+              <div class="flex items-center justify-between text-xs mb-1.5">
+
+                <span class="text-slate-500 dark:text-slate-400">Выполнено сегодня</span>
+
+                <span id="prayers-progress-text" class="font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">0 из 5</span>
+
+              </div>
+
+              <div class="w-full h-2.5 bg-black/[0.06] dark:bg-white/[0.08] rounded-full overflow-hidden mb-4">
+
+                <div id="prayers-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%; transition-timing-function: var(--spring);"></div>
+
+              </div>
+
+              <div id="prayers-list" class="space-y-2"></div>
+
+            </div>
+
+
+
+            <!-- Screen Time Control -->
+
+            <div class="liquid-glass ios-squircle p-5 flex flex-col">
+
+              <div class="flex items-center justify-between mb-3">
+
+                <h3 class="font-semibold text-base tracking-tight flex items-center gap-2">
+
+                  <span class="w-7 h-7 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+
+                    <i data-lucide="smartphone" class="w-4 h-4"></i>
+
+                  </span>
+
+                  Экранное время
+
+                </h3>
+
+                <button id="btn-edit-screen-limit" class="ios-press text-[11px] font-semibold text-brand-600 dark:text-blue-400 px-2.5 py-1 rounded-full bg-blue-500/10">Лимит</button>
+
+              </div>
+
+
+
+              <div class="flex items-end justify-between mb-2">
+
+                <div>
+
+                  <div class="text-3xl font-bold tracking-tight tabular-nums" id="screen-total-display">0ч 0м</div>
+
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400" id="screen-limit-display">из лимита 4ч 0м в день</div>
+
+                </div>
+
+                <span id="screen-status-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">В норме</span>
+
+              </div>
+
+
+
+              <div class="w-full h-3 bg-black/[0.06] dark:bg-white/[0.08] rounded-full overflow-hidden mb-4 p-[2px]">
+
+                <div id="screen-progress-bar" class="h-full bg-gradient-to-r from-[#6366f1] to-[#0a84ff] rounded-full transition-all duration-500" style="width: 0%; transition-timing-function: var(--spring);"></div>
+
+              </div>
+
+
+
+              <div id="screen-apps-list" class="space-y-3 flex-1"></div>
+
+
+
+              <div class="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-black/[0.06] dark:border-white/[0.08]">
+
+                <button id="btn-add-screen-cat" class="ios-press text-xs font-semibold text-brand-600 dark:text-blue-400 px-3 py-1.5 rounded-full bg-blue-500/10 flex items-center gap-1">
+
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i> Категория
+
+                </button>
+
+                <button id="btn-reset-screen" class="ios-press text-[11px] font-semibold text-slate-500 hover:text-rose-500 px-2.5 py-1.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06]">Сбросить день</button>
+
+              </div>
+
+              <p class="mt-2 text-[10px] text-slate-400">Из браузера нельзя автоматически читать системный счётчик экрана, поэтому время отмечается кнопками (+15 / +30 мин).</p>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- Outfit Planner by Day -->
+
+          <div class="liquid-glass ios-squircle p-5">
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+
+              <h3 class="font-semibold text-base tracking-tight flex items-center gap-2">
+
+                <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+
+                  <i data-lucide="shirt" class="w-4 h-4"></i>
+
+                </span>
+
+                Что одеть (по дням недели)
+
+              </h3>
+
+              <button id="btn-edit-outfit" class="ios-press text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white px-4 py-1.5 rounded-full shadow-sm">Изменить образ</button>
+
+            </div>
+
+
+
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3" id="outfit-day-pills"></div>
+
+
+
+            <div id="outfit-card-display" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+          </div>
+
+        </section>
+
+
+
+        <!-- View: Expenses -->
+
+        <section id="view-expenses" class="tab-view hidden space-y-5">
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+            <div>
+
+              <h2 class="text-3xl font-bold tracking-tight">Мои расходы</h2>
+
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Учёт трат по дням и категориям</p>
+
+            </div>
+
+            <div class="flex items-center gap-2">
+
+              <button id="btn-toggle-currency" class="ios-press px-3.5 py-2 rounded-full text-xs font-bold liquid-glass tabular-nums">Валюта: ₸</button>
+
+              <button id="btn-add-expense" class="ios-press px-4 py-2 rounded-full text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-blue-500/25 flex items-center gap-1.5">
+
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+
+                <span>Добавить трату</span>
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- Summary row -->
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+            <div class="liquid-glass ios-squircle p-4">
+
+              <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">Потрачено сегодня</div>
+
+              <div class="text-2xl font-bold tracking-tight tabular-nums text-rose-600 dark:text-rose-400" id="exp-today-total">0</div>
+
+            </div>
+
+            <div class="liquid-glass ios-squircle p-4">
+
+              <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">Всего записано</div>
+
+              <div class="text-2xl font-bold tracking-tight tabular-nums" id="exp-all-total">0</div>
+
+            </div>
+
+            <div class="liquid-glass ios-squircle p-4">
+
+              <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">Самая большая категория</div>
+
+              <div class="text-lg font-bold tracking-tight truncate" id="exp-top-cat">—</div>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+
+            <!-- Breakdown by category -->
+
+            <div class="lg:col-span-2 liquid-glass ios-squircle p-5">
+
+              <h3 class="font-semibold text-sm tracking-tight mb-4">По категориям</h3>
+
+              <div id="exp-categories-bars" class="space-y-3"></div>
+
+            </div>
+
+
+
+            <!-- Expense list -->
+
+            <div class="lg:col-span-3 liquid-glass ios-squircle p-5">
+
+              <h3 class="font-semibold text-sm tracking-tight mb-4">История трат</h3>
+
+              <div id="exp-list" class="space-y-2.5"></div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+
+        <!-- View: Notes & Habits -->
+
+        <section id="view-notes" class="tab-view hidden space-y-6">
+
+          <div>
+
+            <h2 class="text-3xl font-bold tracking-tight">Заметки и привычки</h2>
+
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Конспекты, идеи и ежедневный трекер</p>
+
+          </div>
+
+
+
+          <div class="liquid-glass ios-squircle p-5">
+
+            <div class="flex items-center justify-between mb-4">
+
+              <h3 class="font-semibold text-base tracking-tight flex items-center gap-2">
+
+                <span class="w-7 h-7 rounded-lg bg-orange-500/15 text-orange-500 flex items-center justify-center">
+
+                  <i data-lucide="flame" class="w-4 h-4"></i>
+
+                </span>
+
+                Привычки недели
+
+              </h3>
+
+              <button id="btn-add-habit" class="ios-press text-xs font-semibold text-brand-600 dark:text-blue-400 px-3 py-1 rounded-full hover:bg-blue-500/10 flex items-center gap-1">
+
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Добавить
+
+              </button>
+
+            </div>
+
+            <div class="overflow-x-auto">
+
+              <table class="w-full text-sm min-w-[440px]">
+
+                <thead>
+
+                  <tr class="text-xs text-slate-500 dark:text-slate-400 border-b border-black/[0.06] dark:border-white/[0.08]">
+
+                    <th class="text-left font-medium py-2 pr-3">Привычка</th>
+
+                    <th class="text-center font-medium py-2 w-10">Пн</th>
+
+                    <th class="text-center font-medium py-2 w-10">Вт</th>
+
+                    <th class="text-center font-medium py-2 w-10">Ср</th>
+
+                    <th class="text-center font-medium py-2 w-10">Чт</th>
+
+                    <th class="text-center font-medium py-2 w-10">Пт</th>
+
+                    <th class="text-center font-medium py-2 w-10">Сб</th>
+
+                    <th class="text-center font-medium py-2 w-10">Вс</th>
+
+                    <th class="w-8"></th>
+
+                  </tr>
+
+                </thead>
+
+                <tbody id="habits-tbody"></tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="space-y-3">
+
+            <div class="flex items-center justify-between">
+
+              <h3 class="font-semibold text-base tracking-tight">Быстрые заметки</h3>
+
+              <button id="btn-add-note" class="ios-press px-4 py-2 rounded-full text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-blue-500/25 flex items-center gap-1.5">
+
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+
+                <span>Заметка</span>
+
+              </button>
+
+            </div>
+
+            <div id="notes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+          </div>
+
+        </section>
+
+      </main>
+
+    </div>
+
+  &lt;/div&gt;
+
+
+
+  &lt;!-- Mobile iOS 27 Floating Liquid Glass Tab Bar + Prominent Add Capsule --&gt;
+
+  &lt;div class=&quot;md:hidden fixed bottom-4 left-2.5 right-2.5 z-30 flex items-center justify-center gap-2 pointer-events-none&quot; style=&quot;padding-bottom: env(safe-area-inset-bottom, 0px);&quot;&gt;
+
+    &lt;nav id=&quot;mobile-nav&quot; class=&quot;pointer-events-auto relative liquid-glass-strong liquid-capsule flex items-center px-1.5 py-1.5 shadow-2xl&quot;&gt;
+
+      &lt;div id=&quot;mobile-tab-indicator&quot;&gt;&lt;/div&gt;
+
+      &lt;button data-tab=&quot;today&quot; class=&quot;mob-nav-btn ios-press relative z-10 flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-full text-[9.5px] font-semibold&quot;&gt;
+
+        &lt;i data-lucide=&quot;sun&quot; class=&quot;w-[17px] h-[17px]&quot;&gt;&lt;/i&gt;
+
+        &lt;span&gt;Сегодня&lt;/span&gt;
+
+      &lt;/button&gt;
+
+      &lt;button data-tab=&quot;schedule&quot; class=&quot;mob-nav-btn ios-press relative z-10 flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-full text-[9.5px] font-semibold&quot;&gt;
+
+        &lt;i data-lucide=&quot;book-open&quot; class=&quot;w-[17px] h-[17px]&quot;&gt;&lt;/i&gt;
+
+        &lt;span&gt;Пары&lt;/span&gt;
+
+      &lt;/button&gt;
+
+      &lt;button data-tab=&quot;tasks&quot; class=&quot;mob-nav-btn ios-press relative z-10 flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-full text-[9.5px] font-semibold&quot;&gt;
+
+        &lt;i data-lucide=&quot;check-square&quot; class=&quot;w-[17px] h-[17px]&quot;&gt;&lt;/i&gt;
+
+        &lt;span&gt;Задачи&lt;/span&gt;
+
+      &lt;/button&gt;
+
+      &lt;button data-tab=&quot;routine&quot; class=&quot;mob-nav-btn ios-press relative z-10 flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-full text-[9.5px] font-semibold&quot;&gt;
+
+        &lt;i data-lucide=&quot;heart-handshake&quot; class=&quot;w-[17px] h-[17px]&quot;&gt;&lt;/i&gt;
+
+        &lt;span&gt;День&lt;/span&gt;
+
+      &lt;/button&gt;
+
+      &lt;button data-tab=&quot;expenses&quot; class=&quot;mob-nav-btn ios-press relative z-10 flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-full text-[9.5px] font-semibold&quot;&gt;
+
+        &lt;i data-lucide=&quot;wallet&quot; class=&quot;w-[17px] h-[17px]&quot;&gt;&lt;/i&gt;
+
+        &lt;span&gt;Траты&lt;/span&gt;
+
+      &lt;/button&gt;
+
+    &lt;/nav&gt;
+
+
+
+    <button id="mob-prominent-add" aria-label="Быстро добавить" class="pointer-events-auto ios-press p-3.5 rounded-full bg-gradient-to-br from-[#0a84ff] to-[#4f46e5] text-white shadow-xl shadow-blue-500/35 ring-1 ring-white/40 flex items-center justify-center shrink-0">
+
+      <i data-lucide="plus" class="w-5 h-5"></i>
+
+    </button>
+
+  &lt;/div&gt;
+
+
+
+  &lt;!-- iOS Slide-Up Sheet Modal --&gt;
+
+  &lt;div id=&quot;modal-backdrop&quot; class=&quot;hidden fixed inset-0 z-50 bg-slate-950/35 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4&quot;&gt;
+
+    &lt;div id=&quot;modal-box&quot; class=&quot;liquid-glass-strong rounded-t-[28px] sm:rounded-[28px] w-full max-w-md p-5 pt-3 sm:pt-5 max-h-[90vh] overflow-y-auto&quot;&gt;
+
+      &lt;div class=&quot;sm:hidden w-10 h-1.5 bg-slate-400/40 rounded-full mx-auto mb-3&quot;&gt;&lt;/div&gt;
+
+      &lt;div class=&quot;flex items-center justify-between mb-4&quot;&gt;
+
+        &lt;h3 id=&quot;modal-title&quot; class=&quot;font-bold text-base tracking-tight&quot;&gt;Заголовок&lt;/h3&gt;
+
+        &lt;button id=&quot;modal-close-btn&quot; class=&quot;ios-press w-8 h-8 rounded-full bg-black/[0.06] dark:bg-white/[0.1] flex items-center justify-center text-slate-600 dark:text-slate-300&quot;&gt;
+
+          &lt;i data-lucide=&quot;x&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt;
+
+        &lt;/button&gt;
+
+      &lt;/div&gt;
+
+      &lt;div id=&quot;modal-content&quot;&gt;&lt;/div&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+
+
+  &lt;!-- Floating Capsule Toast --&gt;
+
+  &lt;div id=&quot;toast&quot; class=&quot;hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-slate-950/92 text-white dark:bg-white/95 dark:text-slate-900 backdrop-blur-xl text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl ring-1 ring-white/15 flex items-center gap-2&quot;&gt;
+
+    &lt;i data-lucide=&quot;check-circle-2&quot; class=&quot;w-4 h-4 text-emerald-400 dark:text-emerald-600&quot;&gt;&lt;/i&gt;
+
+    &lt;span id=&quot;toast-text&quot;&gt;Сохранено&lt;/span&gt;
+
+  &lt;/div&gt;
+
+
+
+  &lt;script&gt;
+
+    const STORAGE_KEY = &#39;rgsu_personal_planner_v2&#39;;
+
+    const OLD_KEY = &#39;rgsu_personal_planner_v1&#39;;
+
+    const DAYS = [&#39;Пн&#39;, &#39;Вт&#39;, &#39;Ср&#39;, &#39;Чт&#39;, &#39;Пт&#39;, &#39;Сб&#39;];
+
+    const DAYS_7 = [&#39;Пн&#39;, &#39;Вт&#39;, &#39;Ср&#39;, &#39;Чт&#39;, &#39;Пт&#39;, &#39;Сб&#39;, &#39;Вс&#39;];
+
+    const DAYS_FULL = [&#39;Понедельник&#39;, &#39;Вторник&#39;, &#39;Среда&#39;, &#39;Четверг&#39;, &#39;Пятница&#39;, &#39;Суббота&#39;, &#39;Воскресенье&#39;];
+
+    const EXPENSE_CATS = [&#39;Еда&#39;, &#39;Транспорт&#39;, &#39;Учёба&#39;, &#39;Покупки&#39;, &#39;Развлечения&#39;, &#39;Другое&#39;];
+
+
+
+    function getDefaultState() {
+
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      const jsDay = new Date().getDay();
+
+      const todayIdx7 = jsDay === 0 ? 6 : jsDay - 1;
+
+      return {
+
+        darkMode: false,
+
+        glassOpacity: 62,
+
+        currency: &#39;₸&#39;,
+
+        activeTab: &#39;today&#39;,
+
+        selectedDayIdx: Math.min(todayIdx7, 5),
+
+        schedSubTab: &#39;timetable&#39;,
+
+        selectedOutfitDay: todayIdx7,
+
+        taskFilter: &#39;all&#39;,
+
+        taskSearch: &#39;&#39;,
+
+        lessons: [
+
+          { id: &#39;l1&#39;, day: 0, start: &#39;09:00&#39;, end: &#39;10:30&#39;, subject: &#39;Информатика (пример)&#39;, type: &#39;Лекция&#39;, room: &#39;Ауд. 204&#39;, teacher: &#39;Кафедра ИТ&#39; },
+
+          { id: &#39;l2&#39;, day: 0, start: &#39;10:45&#39;, end: &#39;12:15&#39;, subject: &#39;Иностранный язык (пример)&#39;, type: &#39;Практика&#39;, room: &#39;Ауд. 312&#39;, teacher: &#39;Кафедра лингвистики&#39; },
+
+          { id: &#39;l3&#39;, day: 1, start: &#39;09:00&#39;, end: &#39;10:30&#39;, subject: &#39;Высшая математика (пример)&#39;, type: &#39;Семинар&#39;, room: &#39;Ауд. 118&#39;, teacher: &#39;Кафедра математики&#39; },
+
+          { id: &#39;l4&#39;, day: 1, start: &#39;12:45&#39;, end: &#39;14:15&#39;, subject: &#39;Основы права (пример)&#39;, type: &#39;Лекция&#39;, room: &#39;Ауд. 401&#39;, teacher: &#39;Юридический факультет&#39; },
+
+          { id: &#39;l5&#39;, day: 2, start: &#39;10:45&#39;, end: &#39;12:15&#39;, subject: &#39;История России (пример)&#39;, type: &#39;Лекция&#39;, room: &#39;Онлайн&#39;, teacher: &#39;Портал РГСУ&#39; },
+
+          { id: &#39;l6&#39;, day: 3, start: &#39;09:00&#39;, end: &#39;10:30&#39;, subject: &#39;Программирование (пример)&#39;, type: &#39;Практика&#39;, room: &#39;Комп. класс 1&#39;, teacher: &#39;Кафедра ИТ&#39; },
+
+          { id: &#39;l7&#39;, day: 4, start: &#39;10:45&#39;, end: &#39;12:15&#39;, subject: &#39;Социология (пример)&#39;, type: &#39;Семинар&#39;, room: &#39;Ауд. 215&#39;, teacher: &#39;Кафедра социологии&#39; }
+
+        ],
+
+        tasks: [
+
+          { id: &#39;t1&#39;, title: &#39;Проверить расписание в портале РГСУ с 11 января&#39;, tag: &#39;Учёба&#39;, priority: &#39;high&#39;, due: todayIso, done: false },
+
+          { id: &#39;t2&#39;, title: &#39;Заполнить образы одежды на неделю&#39;, tag: &#39;Личное&#39;, priority: &#39;low&#39;, due: todayIso, done: false }
+
+        ],
+
+        prayers: [
+
+          { id: &#39;p1&#39;, name: &#39;Фаджр (Утренняя)&#39;, time: &#39;Утро&#39;, done: false },
+
+          { id: &#39;p2&#39;, name: &#39;Зухр (Полуденная)&#39;, time: &#39;День&#39;, done: false },
+
+          { id: &#39;p3&#39;, name: &#39;Аср (Послеполуденная)&#39;, time: &#39;После обеда&#39;, done: false },
+
+          { id: &#39;p4&#39;, name: &#39;Магриб (Вечерняя)&#39;, time: &#39;Закат&#39;, done: false },
+
+          { id: &#39;p5&#39;, name: &#39;Иша (Ночная)&#39;, time: &#39;Ночь&#39;, done: false }
+
+        ],
+
+        outfits: {
+
+          0: { top: &#39;Белая рубашка / худи&#39;, bottom: &#39;Тёмные джинсы&#39;, shoes: &#39;Кроссовки&#39;, outer: &#39;Куртка / пальто&#39; },
+
+          1: { top: &#39;Чёрная водолазка&#39;, bottom: &#39;Брюки прямые&#39;, shoes: &#39;Ботинки&#39;, outer: &#39;Пуховик&#39; },
+
+          2: { top: &#39;Свитер серый&#39;, bottom: &#39;Джинсы синие&#39;, shoes: &#39;Кроссовки&#39;, outer: &#39;Куртка&#39; },
+
+          3: { top: &#39;&#39;, bottom: &#39;&#39;, shoes: &#39;&#39;, outer: &#39;&#39; },
+
+          4: { top: &#39;&#39;, bottom: &#39;&#39;, shoes: &#39;&#39;, outer: &#39;&#39; },
+
+          5: { top: &#39;&#39;, bottom: &#39;&#39;, shoes: &#39;&#39;, outer: &#39;&#39; },
+
+          6: { top: &#39;&#39;, bottom: &#39;&#39;, shoes: &#39;&#39;, outer: &#39;&#39; }
+
+        },
+
+        screenLimitMinutes: 240,
+
+        screenTime: [
+
+          { id: &#39;s1&#39;, name: &#39;Учёба / РГСУ&#39;, minutes: 45, color: &#39;bg-blue-500&#39; },
+
+          { id: &#39;s2&#39;, name: &#39;Соцсети&#39;, minutes: 35, color: &#39;bg-rose-500&#39; },
+
+          { id: &#39;s3&#39;, name: &#39;YouTube / Видео&#39;, minutes: 30, color: &#39;bg-amber-500&#39; },
+
+          { id: &#39;s4&#39;, name: &#39;Игры / Прочее&#39;, minutes: 15, color: &#39;bg-violet-500&#39; }
+
+        ],
+
+        expenses: [
+
+          { id: &#39;e1&#39;, title: &#39;Обед (пример)&#39;, amount: 1500, category: &#39;Еда&#39;, date: todayIso },
+
+          { id: &#39;e2&#39;, title: &#39;Проезд (пример)&#39;, amount: 300, category: &#39;Транспорт&#39;, date: todayIso }
+
+        ],
+
+        habits: [
+
+          { id: &#39;h1&#39;, name: &#39;Подготовка к парам (30 мин)&#39;, days: [true, true, false, false, false, false, false] },
+
+          { id: &#39;h2&#39;, name: &#39;Английский язык&#39;, days: [true, false, false, false, false, false, false] },
+
+          { id: &#39;h3&#39;, name: &#39;Прогулка / спорт&#39;, days: [false, true, false, false, false, false, false] }
+
+        ],
+
+        notes: [
+
+          { id: &#39;n1&#39;, title: &#39;Ссылки РГСУ&#39;, body: &#39;Открытое расписание: rgsu.net/students/schedule/\nЛичный кабинет: my.rgsu.net\nБот в MAX: max.ru/rgsu_schedule_bot&#39;, updated: todayIso }
+
+        ],
+
+        missedLectures: [
+
+          { id: &#39;m1&#39;, date: todayIso, subject: &#39;Информатика (пример)&#39;, topic: &#39;Системы счисления и кодирование&#39;, status: &#39;missed&#39;, note: &#39;Спросить конспект у одногруппника&#39; },
+
+          { id: &#39;m2&#39;, date: todayIso, subject: &#39;История России (пример)&#39;, topic: &#39;Основные этапы XIX века&#39;, status: &#39;unwritten&#39;, note: &#39;Не успел дописать вывод&#39; }
+
+        ],
+
+        practices: [
+
+          { id: &#39;pr1&#39;, subject: &#39;Информатика (пример)&#39;, title: &#39;Практическая работа №1&#39;, due: &#39;&#39;, status: &#39;pending&#39;, note: &#39;Оформить отчёт в Word&#39; },
+
+          { id: &#39;pr2&#39;, subject: &#39;Иностранный язык (пример)&#39;, title: &#39;Перевод текста и словарь&#39;, due: &#39;&#39;, status: &#39;in_progress&#39;, note: &#39;Осталось 2 абзаца&#39; }
+
+        ]
+
+      };
+
+    }
+
+
+
+    function loadState() {
+
+      try {
+
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(OLD_KEY);
+
+        if (!raw) return getDefaultState();
+
+        const parsed = JSON.parse(raw);
+
+        const def = getDefaultState();
+
+        return {
+
+          ...def,
+
+          ...parsed,
+
+          outfits: { ...def.outfits, ...(parsed.outfits || {}) },
+
+          prayers: Array.isArray(parsed.prayers) &amp;&amp; parsed.prayers.length ? parsed.prayers : def.prayers,
+
+          screenTime: Array.isArray(parsed.screenTime) &amp;&amp; parsed.screenTime.length ? parsed.screenTime : def.screenTime,
+
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : def.expenses,
+
+          missedLectures: Array.isArray(parsed.missedLectures) ? parsed.missedLectures : def.missedLectures,
+
+          practices: Array.isArray(parsed.practices) ? parsed.practices : def.practices
+
+        };
+
+      } catch (e) {
+
+        return getDefaultState();
+
+      }
+
+    }
+
+
+
+    function saveState() {
+
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+
+    }
+
+
+
+    let state = loadState();
+
+    let toastTimer = null;
+
+
+
+    function uid(prefix = &#39;id&#39;) {
+
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+
+    }
+
+
+
+    function escapeHtml(str) {
+
+      return String(str || &#39;&#39;)
+
+        .replace(/&amp;/g, &#39;&amp;amp;&#39;).replace(/&lt;/g, &#39;&amp;lt;&#39;).replace(/&gt;/g, &#39;&amp;gt;&#39;)
+
+        .replace(/&quot;/g, &#39;&amp;quot;&#39;).replace(/&#39;/g, &#39;&amp;#39;&#39;);
+
+    }
+
+
+
+    function fmtMoney(num) {
+
+      const n = Number(num) || 0;
+
+      return `${n.toLocaleString(&#39;ru-RU&#39;)} ${state.currency}`;
+
+    }
+
+
+
+    function fmtMinutes(min) {
+
+      const m = Math.max(0, Math.round(Number(min) || 0));
+
+      const h = Math.floor(m / 60);
+
+      const r = m % 60;
+
+      return h &gt; 0 ? `${h}ч ${r}м` : `${r}м`;
+
+    }
+
+
+
+    function showToast(msg) {
+
+      const el = document.getElementById(&#39;toast&#39;);
+
+      document.getElementById(&#39;toast-text&#39;).textContent = msg;
+
+      el.classList.remove(&#39;hidden&#39;);
+
+      if (toastTimer) clearTimeout(toastTimer);
+
+      toastTimer = setTimeout(() =&gt; el.classList.add(&#39;hidden&#39;), 2400);
+
+    }
+
+
+
+    function applyGlassAndTheme() {
+
+      document.documentElement.classList.toggle(&#39;dark&#39;, Boolean(state.darkMode));
+
+      const lbl = document.getElementById(&#39;theme-status-label&#39;);
+
+      if (lbl) lbl.textContent = state.darkMode ? &#39;Вкл&#39; : &#39;Выкл&#39;;
+
+
+
+      const pct = Math.max(25, Math.min(92, Number(state.glassOpacity) || 62));
+
+      document.documentElement.style.setProperty(&#39;--glass-opacity&#39;, (pct / 100).toFixed(2));
+
+      const blurPx = Math.round(14 + (pct - 25) * 0.32);
+
+      document.documentElement.style.setProperty(&#39;--glass-blur&#39;, `${blurPx}px`);
+
+
+
+      const gLbl = document.getElementById(&#39;glass-pct-label&#39;);
+
+      if (gLbl) gLbl.textContent = `${pct}%`;
+
+      const gSlider = document.getElementById(&#39;glass-slider-desktop&#39;);
+
+      if (gSlider &amp;&amp; Number(gSlider.value) !== pct) gSlider.value = String(pct);
+
+    }
+
+
+
+    function updateSlidingIndicators() {
+
+      const mobNav = document.getElementById(&#39;mobile-nav&#39;);
+
+      const mobInd = document.getElementById(&#39;mobile-tab-indicator&#39;);
+
+      const activeMob = mobNav ? mobNav.querySelector(`.mob-nav-btn[data-tab=&quot;${state.activeTab}&quot;]`) : null;
+
+      if (mobNav &amp;&amp; mobInd &amp;&amp; activeMob &amp;&amp; mobNav.offsetParent !== null) {
+
+        const navRect = mobNav.getBoundingClientRect();
+
+        const btnRect = activeMob.getBoundingClientRect();
+
+        mobInd.style.width = `${btnRect.width}px`;
+
+        mobInd.style.transform = `translateX(${btnRect.left - navRect.left - 6}px)`;
+
+      } else if (mobInd) {
+
+        mobInd.style.width = &#39;0px&#39;;
+
+      }
+
+
+
+      const seg = document.getElementById(&#39;task-segmented&#39;);
+
+      const segInd = document.getElementById(&#39;task-seg-indicator&#39;);
+
+      const activeSeg = seg ? seg.querySelector(`.task-filter-btn[data-filter=&quot;${state.taskFilter}&quot;]`) : null;
+
+      if (seg &amp;&amp; segInd &amp;&amp; activeSeg &amp;&amp; seg.offsetParent !== null) {
+
+        const segRect = seg.getBoundingClientRect();
+
+        const btnRect = activeSeg.getBoundingClientRect();
+
+        segInd.style.width = `${btnRect.width}px`;
+
+        segInd.style.transform = `translateX(${btnRect.left - segRect.left - 4}px)`;
+
+      }
+
+    }
+
+
+
+    function setTab(tab) {
+
+      state.activeTab = tab;
+
+      saveState();
+
+      render();
+
+    if (&#39;serviceWorker&#39; in navigator) {
+
+      window.addEventListener(&#39;load&#39;, () =&gt; {
+
+        navigator.serviceWorker.register(&#39;./sw.js&#39;).catch(() =&gt; {});
+
+      });
+
+    }
+
+      window.scrollTo({ top: 0, behavior: &#39;smooth&#39; });
+
+    }
+
+
+
+    function openModal(title, htmlContent) {
+
+      document.getElementById(&#39;modal-title&#39;).textContent = title;
+
+      document.getElementById(&#39;modal-content&#39;).innerHTML = htmlContent;
+
+      document.getElementById(&#39;modal-backdrop&#39;).classList.remove(&#39;hidden&#39;);
+
+      if (window.lucide) lucide.createIcons();
+
+    }
+
+
+
+    function closeModal() {
+
+      document.getElementById(&#39;modal-backdrop&#39;).classList.add(&#39;hidden&#39;);
+
+    }
+
+
+
+    function typeBadgeClass(type) {
+
+      if (type === &#39;Лекция&#39;) return &#39;bg-blue-500/15 text-blue-700 dark:text-blue-300&#39;;
+
+      if (type === &#39;Практика&#39;) return &#39;bg-emerald-500/15 text-emerald-700 dark:text-emerald-300&#39;;
+
+      return &#39;bg-amber-500/15 text-amber-700 dark:text-amber-300&#39;;
+
+    }
+
+
+
+    function priorityMeta(p) {
+
+      if (p === &#39;high&#39;) return { label: &#39;Высокий&#39;, cls: &#39;bg-rose-500/15 text-rose-700 dark:text-rose-300&#39; };
+
+      if (p === &#39;medium&#39;) return { label: &#39;Средний&#39;, cls: &#39;bg-amber-500/15 text-amber-700 dark:text-amber-300&#39; };
+
+      return { label: &#39;Низкий&#39;, cls: &#39;bg-slate-500/15 text-slate-600 dark:text-slate-300&#39; };
+
+    }
+
+
+
+    function formatRuDate(dateObj) {
+
+      return dateObj.toLocaleDateString(&#39;ru-RU&#39;, { day: &#39;numeric&#39;, month: &#39;long&#39;, year: &#39;numeric&#39; });
+
+    }
+
+
+
+    function renderLessonCard(lesson, showActions = true) {
+
+      return `
+
+        &lt;div class=&quot;ios-press p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.06] dark:border-white/[0.08] flex items-start gap-3&quot;&gt;
+
+          &lt;div class=&quot;shrink-0 text-right w-12 pt-0.5 tabular-nums&quot;&gt;
+
+            &lt;div class=&quot;text-xs font-bold&quot;&gt;${escapeHtml(lesson.start)}&lt;/div&gt;
+
+            &lt;div class=&quot;text-[11px] text-slate-400&quot;&gt;${escapeHtml(lesson.end)}&lt;/div&gt;
+
+          &lt;/div&gt;
+
+          &lt;div class=&quot;w-1 self-stretch rounded-full bg-gradient-to-b from-[#0a84ff] to-[#6366f1] shrink-0&quot;&gt;&lt;/div&gt;
+
+          &lt;div class=&quot;flex-1 min-w-0&quot;&gt;
+
+            &lt;div class=&quot;flex items-start justify-between gap-2&quot;&gt;
+
+              &lt;div class=&quot;font-semibold text-sm leading-snug tracking-tight&quot;&gt;${escapeHtml(lesson.subject)}&lt;/div&gt;
+
+              &lt;span class=&quot;shrink-0 text-[10px] font-semibold px-2.5 py-0.5 rounded-full ${typeBadgeClass(lesson.type)}&quot;&gt;${escapeHtml(lesson.type)}&lt;/span&gt;
+
+            &lt;/div&gt;
+
+            &lt;div class=&quot;flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-xs text-slate-500 dark:text-slate-400&quot;&gt;
+
+              ${lesson.room ? `&lt;span class=&quot;flex items-center gap-1&quot;&gt;&lt;i data-lucide=&quot;map-pin&quot; class=&quot;w-3 h-3&quot;&gt;&lt;/i&gt;${escapeHtml(lesson.room)}&lt;/span&gt;` : &#39;&#39;}
+
+              ${lesson.teacher ? `&lt;span class=&quot;flex items-center gap-1&quot;&gt;&lt;i data-lucide=&quot;user&quot; class=&quot;w-3 h-3&quot;&gt;&lt;/i&gt;${escapeHtml(lesson.teacher)}&lt;/span&gt;` : &#39;&#39;}
+
+            &lt;/div&gt;
+
+          &lt;/div&gt;
+
+          ${showActions ? `
+
+            &lt;div class=&quot;flex items-center gap-1 shrink-0&quot;&gt;
+
+              &lt;button data-edit-lesson=&quot;${lesson.id}&quot; class=&quot;ios-press p-1.5 rounded-full hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-slate-400 hover:text-slate-800 dark:hover:text-white&quot; title=&quot;Изменить&quot;&gt;
+
+                &lt;i data-lucide=&quot;pencil&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt;
+
+              &lt;/button&gt;
+
+              &lt;button data-del-lesson=&quot;${lesson.id}&quot; class=&quot;ios-press p-1.5 rounded-full hover:bg-rose-500/15 text-slate-400 hover:text-rose-600&quot; title=&quot;Удалить&quot;&gt;
+
+                &lt;i data-lucide=&quot;trash-2&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt;
+
+              &lt;/button&gt;
+
+            &lt;/div&gt;
+
+          ` : &#39;&#39;}
+
+        &lt;/div&gt;
+
+      `;
+
+    }
+
+
+
+    function renderTaskItem(task) {
+
+      const pm = priorityMeta(task.priority);
+
+      return `
+
+        &lt;div class=&quot;ios-press flex items-start gap-3 p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.06] dark:border-white/[0.08]&quot;&gt;
+
+          &lt;button data-toggle-task=&quot;${task.id}&quot; class=&quot;mt-0.5 w-[22px] h-[22px] rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${task.done ? &#39;bg-brand-600 border-brand-600 text-white check-pop&#39; : &#39;border-slate-300 dark:border-slate-500 hover:border-brand-500&#39;}&quot;&gt;
+
+            ${task.done ? &#39;&lt;i data-lucide=&quot;check&quot; class=&quot;w-3.5 h-3.5 stroke-[3]&quot;&gt;&lt;/i&gt;&#39; : &#39;&#39;}
+
+          &lt;/button&gt;
+
+          &lt;div class=&quot;flex-1 min-w-0&quot;&gt;
+
+            &lt;div class=&quot;text-sm font-medium leading-snug ${task.done ? &#39;line-through text-slate-400 dark:text-slate-500&#39; : &#39;&#39;}&quot;&gt;${escapeHtml(task.title)}&lt;/div&gt;
+
+            &lt;div class=&quot;flex flex-wrap items-center gap-1.5 mt-1.5&quot;&gt;
+
+              ${task.tag ? `&lt;span class=&quot;text-[10px] font-medium px-2 py-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-slate-600 dark:text-slate-300&quot;&gt;${escapeHtml(task.tag)}&lt;/span&gt;` : &#39;&#39;}
+
+              &lt;span class=&quot;text-[10px] font-semibold px-2 py-0.5 rounded-full ${pm.cls}&quot;&gt;${pm.label}&lt;/span&gt;
+
+              ${task.due ? `&lt;span class=&quot;text-[10px] text-slate-400 flex items-center gap-1&quot;&gt;&lt;i data-lucide=&quot;calendar&quot; class=&quot;w-3 h-3&quot;&gt;&lt;/i&gt;${escapeHtml(task.due)}&lt;/span&gt;` : &#39;&#39;}
+
+            &lt;/div&gt;
+
+          &lt;/div&gt;
+
+          &lt;button data-del-task=&quot;${task.id}&quot; class=&quot;ios-press p-1.5 rounded-full hover:bg-rose-500/15 text-slate-400 hover:text-rose-600 shrink-0&quot; title=&quot;Удалить&quot;&gt;
+
+            &lt;i data-lucide=&quot;trash-2&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt;
+
+          &lt;/button&gt;
+
+        &lt;/div&gt;
+
+      `;
+
+    }
+
+
+
+    function render() {
+
+      applyGlassAndTheme();
+
+
+
+      document.querySelectorAll(&#39;.nav-btn&#39;).forEach(btn =&gt; {
+
+        const active = btn.dataset.tab === state.activeTab;
+
+        btn.className = `nav-btn ios-press w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-semibold ${
+
+          active
+
+            ? &#39;bg-white/75 dark:bg-white/[0.12] text-slate-900 dark:text-white shadow-sm ring-1 ring-black/[0.06] dark:ring-white/[0.12]&#39;
+
+            : &#39;text-slate-600 dark:text-slate-300 hover:bg-black/[0.03] dark:hover:bg-white/[0.06]&#39;
+
+        }`;
+
+      });
+
+
+
+      document.querySelectorAll(&#39;.mob-nav-btn&#39;).forEach(btn =&gt; {
+
+        const active = btn.dataset.tab === state.activeTab;
+
+        btn.className = `mob-nav-btn ios-press relative z-10 flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-full text-[9.5px] font-semibold transition-colors ${
+
+          active ? &#39;text-brand-600 dark:text-blue-400&#39; : &#39;text-slate-600 dark:text-slate-300&#39;
+
+        }`;
+
+      });
+
+
+
+      document.querySelectorAll(&#39;.tab-view&#39;).forEach(sec =&gt; {
+
+        const isTarget = sec.id === `view-${state.activeTab}`;
+
+        if (isTarget) {
+
+          sec.classList.remove(&#39;hidden&#39;);
+
+          sec.style.animation = &#39;none&#39;;
+
+          void sec.offsetHeight;
+
+          sec.style.animation = &#39;&#39;;
+
+        } else {
+
+          sec.classList.add(&#39;hidden&#39;);
+
+        }
+
+      });
+
+
+
+      const activeTasksCount = state.tasks.filter(t =&gt; !t.done).length;
+
+      document.getElementById(&#39;sidebar-task-badge&#39;).textContent = activeTasksCount;
+
+
+
+      const openMissedCount = state.missedLectures.filter(m =&gt; m.status !== &#39;done&#39;).length;
+
+      const openPracticesCount = state.practices.filter(p =&gt; p.status !== &#39;done&#39;).length;
+
+      const totalDebts = openMissedCount + openPracticesCount;
+
+      const debtsBadge = document.getElementById(&#39;sidebar-debts-badge&#39;);
+
+      debtsBadge.textContent = totalDebts;
+
+      debtsBadge.classList.toggle(&#39;hidden&#39;, totalDebts === 0);
+
+      document.getElementById(&#39;sub-missed-count&#39;).textContent = openMissedCount;
+
+      document.getElementById(&#39;sub-practices-count&#39;).textContent = openPracticesCount;
+
+
+
+      const debtsBanner = document.getElementById(&#39;today-debts-banner&#39;);
+
+      if (debtsBanner) {
+
+        debtsBanner.classList.toggle(&#39;hidden&#39;, totalDebts === 0);
+
+        document.getElementById(&#39;today-debts-sub&#39;).textContent = `Лекций дописать/догнать: ${openMissedCount} • Несданных практик: ${openPracticesCount}`;
+
+      }
+
+
+
+      // TODAY
+
+      const now = new Date();
+
+      const todayIso = now.toISOString().slice(0, 10);
+
+      const weekdayIdx = now.getDay() === 0 ? 6 : now.getDay() - 1;
+
+      document.getElementById(&#39;today-weekday&#39;).textContent = DAYS_FULL[weekdayIdx];
+
+      document.getElementById(&#39;today-date-title&#39;).textContent = formatRuDate(now);
+
+      document.getElementById(&#39;mobile-subtitle&#39;).textContent = DAYS_FULL[weekdayIdx];
+
+
+
+      const todayLessons = state.lessons.filter(l =&gt; l.day === weekdayIdx).sort((a, b) =&gt; a.start.localeCompare(b.start));
+
+      document.getElementById(&#39;today-summary-text&#39;).textContent = `${todayLessons.length} пар • ${activeTasksCount} актив. задач`;
+
+
+
+      // Snapshots
+
+      const prayersDone = state.prayers.filter(p =&gt; p.done).length;
+
+      document.getElementById(&#39;snap-prayers-val&#39;).textContent = `${prayersDone}/${state.prayers.length}`;
+
+
+
+      const expToday = state.expenses.filter(e =&gt; e.date === todayIso).reduce((s, e) =&gt; s + (Number(e.amount) || 0), 0);
+
+      document.getElementById(&#39;snap-expenses-val&#39;).textContent = fmtMoney(expToday);
+
+
+
+      const totalScreenMin = state.screenTime.reduce((s, x) =&gt; s + (Number(x.minutes) || 0), 0);
+
+      document.getElementById(&#39;snap-screen-val&#39;).textContent = fmtMinutes(totalScreenMin);
+
+      document.getElementById(&#39;snap-screen-limit&#39;).textContent = `лимит ${fmtMinutes(state.screenLimitMinutes)}`;
+
+
+
+      document.getElementById(&#39;snap-outfit-day&#39;).textContent = DAYS_7[weekdayIdx];
+
+      const todayOutfit = state.outfits[weekdayIdx] || {};
+
+      document.getElementById(&#39;snap-outfit-text&#39;).textContent = todayOutfit.top || todayOutfit.bottom || &#39;Не задано&#39;;
+
+
+
+      const totalTasks = state.tasks.length;
+
+      const doneTasks = state.tasks.filter(t =&gt; t.done).length;
+
+      const pct = totalTasks === 0 ? 0 : Math.round((doneTasks / totalTasks) * 100);
+
+      document.getElementById(&#39;today-progress-pct&#39;).textContent = `${pct}%`;
+
+      document.getElementById(&#39;today-progress-bar&#39;).style.width = `${pct}%`;
+
+      document.getElementById(&#39;today-progress-caption&#39;).textContent =
+
+        totalTasks === 0 ? &#39;Добавьте первую задачу ниже.&#39; : `Выполнено ${doneTasks} из ${totalTasks} задач.`;
+
+
+
+      const islandText = document.getElementById(&#39;island-text&#39;);
+
+      const islandPct = document.getElementById(&#39;island-pct&#39;);
+
+      islandText.textContent = todayLessons.length &gt; 0
+
+        ? `${todayLessons[0].start} • ${todayLessons[0].subject}`
+
+        : `Молитвы ${prayersDone}/${state.prayers.length} • ${fmtMinutes(totalScreenMin)} экран`;
+
+      islandPct.textContent = `${pct}%`;
+
+
+
+      document.getElementById(&#39;today-classes-list&#39;).innerHTML = todayLessons.length
+
+        ? todayLessons.map(l =&gt; renderLessonCard(l, false)).join(&#39;&#39;)
+
+        : `&lt;div class=&quot;text-center py-8 text-sm text-slate-400&quot;&gt;Сегодня пар нет&lt;/div&gt;`;
+
+
+
+      document.getElementById(&#39;today-tasks-list&#39;).innerHTML = state.tasks.length
+
+        ? state.tasks.slice(0, 6).map(renderTaskItem).join(&#39;&#39;)
+
+        : `&lt;div class=&quot;text-center py-6 text-sm text-slate-400&quot;&gt;Пока задач нет — добавьте первую выше.&lt;/div&gt;`;
+
+
+
+      // SCHEDULE
+
+      document.getElementById(&#39;day-pills&#39;).innerHTML = DAYS.map((d, idx) =&gt; {
+
+        const count = state.lessons.filter(l =&gt; l.day === idx).length;
+
+        const active = idx === state.selectedDayIdx;
+
+        return `
+
+          &lt;button data-day=&quot;${idx}&quot; class=&quot;day-pill ios-press shrink-0 px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 ${
+
+            active ? &#39;bg-brand-600 text-white shadow-md shadow-blue-500/25&#39; : &#39;liquid-glass text-slate-700 dark:text-slate-200&#39;
+
+          }&quot;&gt;
+
+            &lt;span&gt;${d}&lt;/span&gt;
+
+            &lt;span class=&quot;text-[10px] px-1.5 py-0.2 rounded-full ${active ? &#39;bg-white/25&#39; : &#39;bg-black/[0.06] dark:bg-white/[0.1] text-slate-500 dark:text-slate-300&#39;}&quot;&gt;${count}&lt;/span&gt;
+
+          &lt;/button&gt;
+
+        `;
+
+      }).join(&#39;&#39;);
+
+
+
+      // Schedule sub-tabs active styles &amp; panels
+
+      document.querySelectorAll(&#39;.sched-sub-btn&#39;).forEach(btn =&gt; {
+
+        const active = btn.dataset.schedSub === state.schedSubTab;
+
+        btn.className = `sched-sub-btn ios-press shrink-0 px-3.5 py-1.5 rounded-[10px] text-xs font-semibold transition-all flex items-center gap-1.5 ${
+
+          active ? &#39;bg-white/90 dark:bg-white/[0.16] text-slate-900 dark:text-white shadow-xs&#39; : &#39;text-slate-600 dark:text-slate-300&#39;
+
+        }`;
+
+      });
+
+      [&#39;timetable&#39;, &#39;missed&#39;, &#39;practices&#39;].forEach(key =&gt; {
+
+        const panel = document.getElementById(`sched-panel-${key}`);
+
+        if (panel) panel.classList.toggle(&#39;hidden&#39;, state.schedSubTab !== key);
+
+      });
+
+
+
+      const dayLessons = state.lessons.filter(l =&gt; l.day === state.selectedDayIdx).sort((a, b) =&gt; a.start.localeCompare(b.start));
+
+      document.getElementById(&#39;schedule-lessons-list&#39;).innerHTML = dayLessons.length
+
+        ? dayLessons.map(l =&gt; renderLessonCard(l, true)).join(&#39;&#39;)
+
+        : `&lt;div class=&quot;liquid-glass ios-squircle p-8 text-center text-sm text-slate-400&quot;&gt;На ${DAYS_FULL[state.selectedDayIdx].toLowerCase()} пары не добавлены.&lt;/div&gt;`;
+
+
+
+      // Missed / unwritten lectures
+
+      document.getElementById(&#39;missed-lectures-list&#39;).innerHTML = state.missedLectures.length
+
+        ? state.missedLectures.map(m =&gt; {
+
+          const isDone = m.status === &#39;done&#39;;
+
+          const badge = m.status === &#39;missed&#39;
+
+            ? { label: &#39;Пропустил&#39;, cls: &#39;bg-rose-500/15 text-rose-700 dark:text-rose-300&#39; }
+
+            : m.status === &#39;unwritten&#39;
+
+            ? { label: &#39;Не написал&#39;, cls: &#39;bg-amber-500/15 text-amber-700 dark:text-amber-300&#39; }
+
+            : { label: &#39;Готово&#39;, cls: &#39;bg-emerald-500/15 text-emerald-700 dark:text-emerald-300&#39; };
+
+          return `
+
+            &lt;div class=&quot;ios-press liquid-glass ios-squircle p-4 flex items-start gap-3&quot;&gt;
+
+              &lt;button data-toggle-missed=&quot;${m.id}&quot; class=&quot;mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${
+
+                isDone ? &#39;bg-emerald-500 border-emerald-500 text-white check-pop&#39; : &#39;border-slate-300 dark:border-slate-500 hover:border-emerald-500&#39;
+
+              }&quot; title=&quot;Отметить как готовое&quot;&gt;
+
+                ${isDone ? &#39;&lt;i data-lucide=&quot;check&quot; class=&quot;w-3.5 h-3.5 stroke-[3]&quot;&gt;&lt;/i&gt;&#39; : &#39;&#39;}
+
+              &lt;/button&gt;
+
+              &lt;div class=&quot;flex-1 min-w-0&quot;&gt;
+
+                &lt;div class=&quot;flex flex-wrap items-center gap-2 mb-1&quot;&gt;
+
+                  &lt;span class=&quot;font-semibold text-sm ${isDone ? &#39;line-through text-slate-400&#39; : &#39;&#39;}&quot;&gt;${escapeHtml(m.subject)}&lt;/span&gt;
+
+                  &lt;span class=&quot;text-[10px] font-semibold px-2 py-0.5 rounded-full ${badge.cls}&quot;&gt;${badge.label}&lt;/span&gt;
+
+                  ${m.date ? `&lt;span class=&quot;text-[10px] text-slate-400 tabular-nums&quot;&gt;${escapeHtml(m.date)}&lt;/span&gt;` : &#39;&#39;}
+
+                &lt;/div&gt;
+
+                &lt;div class=&quot;text-xs font-medium text-slate-700 dark:text-slate-200&quot;&gt;Тема: ${escapeHtml(m.topic || &#39;не указана&#39;)}&lt;/div&gt;
+
+                ${m.note ? `&lt;div class=&quot;text-[11px] text-slate-500 dark:text-slate-400 mt-1&quot;&gt;${escapeHtml(m.note)}&lt;/div&gt;` : &#39;&#39;}
+
+              &lt;/div&gt;
+
+              &lt;button data-del-missed=&quot;${m.id}&quot; class=&quot;ios-press p-1.5 rounded-full hover:bg-rose-500/15 text-slate-400 hover:text-rose-600 shrink-0&quot; title=&quot;Удалить&quot;&gt;
+
+                &lt;i data-lucide=&quot;trash-2&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt;
+
+              &lt;/button&gt;
+
+            &lt;/div&gt;
+
+          `;
+
+        }).join(&#39;&#39;)
+
+        : `&lt;div class=&quot;liquid-glass ios-squircle p-8 text-center text-sm text-slate-400&quot;&gt;Пропусков и незаписанных тем нет — всё под контролем!&lt;/div&gt;`;
+
+
+
+      // Unsubmitted practices
+
+      document.getElementById(&#39;practices-list&#39;).innerHTML = state.practices.length
+
+        ? state.practices.map(p =&gt; {
+
+          const isDone = p.status === &#39;done&#39;;
+
+          const badge = p.status === &#39;pending&#39;
+
+            ? { label: &#39;Не сдано&#39;, cls: &#39;bg-rose-500/15 text-rose-700 dark:text-rose-300&#39; }
+
+            : p.status === &#39;in_progress&#39;
+
+            ? { label: &#39;В процессе&#39;, cls: &#39;bg-blue-500/15 text-blue-700 dark:text-blue-300&#39; }
+
+            : { label: &#39;Сдано&#39;, cls: &#39;bg-emerald-500/15 text-emerald-700 dark:text-emerald-300&#39; };
+
+          return `
+
+            &lt;div class=&quot;ios-press liquid-glass ios-squircle p-4 flex items-start gap-3&quot;&gt;
+
+              &lt;button data-toggle-practice=&quot;${p.id}&quot; class=&quot;mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${
+
+                isDone ? &#39;bg-emerald-500 border-emerald-500 text-white check-pop&#39; : &#39;border-slate-300 dark:border-slate-500 hover:border-emerald-500&#39;
+
+              }&quot; title=&quot;Отметить как сдано&quot;&gt;
+
+                ${isDone ? &#39;&lt;i data-lucide=&quot;check&quot; class=&quot;w-3.5 h-3.5 stroke-[3]&quot;&gt;&lt;/i&gt;&#39; : &#39;&#39;}
+
+              &lt;/button&gt;
+
+              &lt;div class=&quot;flex-1 min-w-0&quot;&gt;
+
+                &lt;div class=&quot;flex flex-wrap items-center gap-2 mb-1&quot;&gt;
+
+                  &lt;span class=&quot;font-semibold text-sm ${isDone ? &#39;line-through text-slate-400&#39; : &#39;&#39;}&quot;&gt;${escapeHtml(p.title)}&lt;/span&gt;
+
+                  &lt;span class=&quot;text-[10px] font-semibold px-2 py-0.5 rounded-full ${badge.cls}&quot;&gt;${badge.label}&lt;/span&gt;
+
+                &lt;/div&gt;
+
+                &lt;div class=&quot;text-xs text-slate-600 dark:text-slate-300 flex flex-wrap items-center gap-x-3 gap-y-1&quot;&gt;
+
+                  &lt;span&gt;${escapeHtml(p.subject)}&lt;/span&gt;
+
+                  ${p.due ? `&lt;span class=&quot;text-rose-500 font-medium flex items-center gap-1&quot;&gt;&lt;i data-lucide=&quot;calendar&quot; class=&quot;w-3 h-3&quot;&gt;&lt;/i&gt;до ${escapeHtml(p.due)}&lt;/span&gt;` : &#39;&#39;}
+
+                &lt;/div&gt;
+
+                ${p.note ? `&lt;div class=&quot;text-[11px] text-slate-500 dark:text-slate-400 mt-1&quot;&gt;${escapeHtml(p.note)}&lt;/div&gt;` : &#39;&#39;}
+
+              &lt;/div&gt;
+
+              &lt;button data-del-practice=&quot;${p.id}&quot; class=&quot;ios-press p-1.5 rounded-full hover:bg-rose-500/15 text-slate-400 hover:text-rose-600 shrink-0&quot; title=&quot;Удалить&quot;&gt;
+
+                &lt;i data-lucide=&quot;trash-2&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt;
+
+              &lt;/button&gt;
+
+            &lt;/div&gt;
+
+          `;
+
+        }).join(&#39;&#39;)
+
+        : `&lt;div class=&quot;liquid-glass ios-squircle p-8 text-center text-sm text-slate-400&quot;&gt;Все практики сданы!&lt;/div&gt;`;
+
+
+
+      // TASKS
+
+      document.getElementById(&#39;tasks-counter-subtitle&#39;).textContent = `${activeTasksCount} активных из ${totalTasks}`;
+
+      document.querySelectorAll(&#39;.task-filter-btn&#39;).forEach(btn =&gt; {
+
+        const active = btn.dataset.filter === state.taskFilter;
+
+        btn.className = `task-filter-btn relative z-10 px-4 py-1.5 rounded-[10px] text-xs font-semibold transition-colors ${
+
+          active ? &#39;text-slate-900 dark:text-white&#39; : &#39;text-slate-500 dark:text-slate-400&#39;
+
+        }`;
+
+      });
+
+      const q = state.taskSearch.trim().toLowerCase();
+
+      const filteredTasks = state.tasks.filter(t =&gt; {
+
+        if (state.taskFilter === &#39;active&#39; &amp;&amp; t.done) return false;
+
+        if (state.taskFilter === &#39;done&#39; &amp;&amp; !t.done) return false;
+
+        if (q &amp;&amp; !(t.title.toLowerCase().includes(q) || (t.tag || &#39;&#39;).toLowerCase().includes(q))) return false;
+
+        return true;
+
+      });
+
+      document.getElementById(&#39;all-tasks-list&#39;).innerHTML = filteredTasks.length
+
+        ? filteredTasks.map(renderTaskItem).join(&#39;&#39;)
+
+        : `&lt;div class=&quot;liquid-glass ios-squircle p-8 text-center text-sm text-slate-400&quot;&gt;Ничего не найдено.&lt;/div&gt;`;
+
+
+
+      // ROUTINE: Prayers
+
+      const prPct = state.prayers.length ? Math.round((prayersDone / state.prayers.length) * 100) : 0;
+
+      document.getElementById(&#39;prayers-progress-text&#39;).textContent = `${prayersDone} из ${state.prayers.length}`;
+
+      document.getElementById(&#39;prayers-progress-bar&#39;).style.width = `${prPct}%`;
+
+      document.getElementById(&#39;prayers-list&#39;).innerHTML = state.prayers.map(p =&gt; `
+
+        &lt;button data-toggle-prayer=&quot;${p.id}&quot; class=&quot;ios-press w-full flex items-center gap-3 p-3 rounded-2xl border text-left transition-all ${
+
+          p.done
+
+            ? &#39;bg-emerald-500/12 border-emerald-500/25&#39;
+
+            : &#39;bg-black/[0.03] dark:bg-white/[0.05] border-black/[0.06] dark:border-white/[0.08]&#39;
+
+        }&quot;&gt;
+
+          &lt;span class=&quot;w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${
+
+            p.done ? &#39;bg-emerald-500 border-emerald-500 text-white check-pop&#39; : &#39;border-slate-300 dark:border-slate-500&#39;
+
+          }&quot;&gt;
+
+            ${p.done ? &#39;&lt;i data-lucide=&quot;check&quot; class=&quot;w-3.5 h-3.5 stroke-[3]&quot;&gt;&lt;/i&gt;&#39; : &#39;&#39;}
+
+          &lt;/span&gt;
+
+          &lt;div class=&quot;flex-1 min-w-0&quot;&gt;
+
+            &lt;div class=&quot;text-sm font-semibold ${p.done ? &#39;text-emerald-700 dark:text-emerald-300&#39; : &#39;&#39;}&quot;&gt;${escapeHtml(p.name)}&lt;/div&gt;
+
+            &lt;div class=&quot;text-[11px] text-slate-500 dark:text-slate-400&quot;&gt;${escapeHtml(p.time)}&lt;/div&gt;
+
+          &lt;/div&gt;
+
+        &lt;/button&gt;
+
+      `).join(&#39;&#39;);
+
+
+
+      // ROUTINE: Screen Time
+
+      const limit = Math.max(30, Number(state.screenLimitMinutes) || 240);
+
+      const scrPct = Math.min(100, Math.round((totalScreenMin / limit) * 100));
+
+      document.getElementById(&#39;screen-total-display&#39;).textContent = fmtMinutes(totalScreenMin);
+
+      document.getElementById(&#39;screen-limit-display&#39;).textContent = `из лимита ${fmtMinutes(limit)} в день`;
+
+      document.getElementById(&#39;screen-progress-bar&#39;).style.width = `${scrPct}%`;
+
+
+
+      const over = totalScreenMin &gt; limit;
+
+      const badge = document.getElementById(&#39;screen-status-badge&#39;);
+
+      badge.textContent = over ? &#39;Превышен лимит&#39; : &#39;В норме&#39;;
+
+      badge.className = `text-[11px] font-semibold px-2.5 py-1 rounded-full ${
+
+        over ? &#39;bg-rose-500/15 text-rose-700 dark:text-rose-300&#39; : &#39;bg-emerald-500/15 text-emerald-700 dark:text-emerald-300&#39;
+
+      }`;
+
+
+
+      document.getElementById(&#39;screen-apps-list&#39;).innerHTML = state.screenTime.map(item =&gt; {
+
+        const share = totalScreenMin &gt; 0 ? Math.round((item.minutes / totalScreenMin) * 100) : 0;
+
+        return `
+
+          &lt;div class=&quot;space-y-1.5&quot;&gt;
+
+            &lt;div class=&quot;flex items-center justify-between gap-2 text-xs&quot;&gt;
+
+              &lt;span class=&quot;font-semibold truncate&quot;&gt;${escapeHtml(item.name)}&lt;/span&gt;
+
+              &lt;div class=&quot;flex items-center gap-1.5 shrink-0&quot;&gt;
+
+                &lt;span class=&quot;tabular-nums font-bold text-slate-600 dark:text-slate-300&quot;&gt;${fmtMinutes(item.minutes)}&lt;/span&gt;
+
+                &lt;button data-scr-add=&quot;${item.id}&quot; data-scr-min=&quot;15&quot; class=&quot;ios-press px-2 py-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-[10px] font-bold hover:bg-blue-500/15 hover:text-brand-600&quot;&gt;+15м&lt;/button&gt;
+
+                &lt;button data-scr-add=&quot;${item.id}&quot; data-scr-min=&quot;30&quot; class=&quot;ios-press px-2 py-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-[10px] font-bold hover:bg-blue-500/15 hover:text-brand-600&quot;&gt;+30м&lt;/button&gt;
+
+                &lt;button data-scr-del=&quot;${item.id}&quot; class=&quot;ios-press p-1 text-slate-400 hover:text-rose-500&quot; title=&quot;Удалить&quot;&gt;
+
+                  &lt;i data-lucide=&quot;x&quot; class=&quot;w-3 h-3&quot;&gt;&lt;/i&gt;
+
+                &lt;/button&gt;
+
+              &lt;/div&gt;
+
+            &lt;/div&gt;
+
+            &lt;div class=&quot;w-full h-2 bg-black/[0.06] dark:bg-white/[0.08] rounded-full overflow-hidden&quot;&gt;
+
+              &lt;div class=&quot;h-full ${item.color || &#39;bg-brand-600&#39;} rounded-full transition-all duration-300&quot; style=&quot;width: ${share}%&quot;&gt;&lt;/div&gt;
+
+            &lt;/div&gt;
+
+          &lt;/div&gt;
+
+        `;
+
+      }).join(&#39;&#39;);
+
+
+
+      // ROUTINE: Outfit planner
+
+      document.getElementById(&#39;outfit-day-pills&#39;).innerHTML = DAYS_7.map((d, idx) =&gt; {
+
+        const active = idx === state.selectedOutfitDay;
+
+        const o = state.outfits[idx] || {};
+
+        const hasAny = Boolean(o.top || o.bottom || o.shoes || o.outer);
+
+        return `
+
+          &lt;button data-outfit-day=&quot;${idx}&quot; class=&quot;ios-press shrink-0 px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 ${
+
+            active ? &#39;bg-brand-600 text-white shadow-md shadow-blue-500/25&#39; : &#39;bg-black/[0.04] dark:bg-white/[0.06] text-slate-700 dark:text-slate-200&#39;
+
+          }&quot;&gt;
+
+            &lt;span&gt;${d}&lt;/span&gt;
+
+            ${hasAny ? `&lt;span class=&quot;w-1.5 h-1.5 rounded-full ${active ? &#39;bg-white&#39; : &#39;bg-amber-500&#39;}&quot;&gt;&lt;/span&gt;` : &#39;&#39;}
+
+          &lt;/button&gt;
+
+        `;
+
+      }).join(&#39;&#39;);
+
+
+
+      const selOutfit = state.outfits[state.selectedOutfitDay] || {};
+
+      const outfitSlots = [
+
+        { label: &#39;Верх&#39;, val: selOutfit.top, icon: &#39;shirt&#39; },
+
+        { label: &#39;Низ&#39;, val: selOutfit.bottom, icon: &#39;columns-2&#39; },
+
+        { label: &#39;Обувь&#39;, val: selOutfit.shoes, icon: &#39;footprints&#39; },
+
+        { label: &#39;Верхняя одежда&#39;, val: selOutfit.outer, icon: &#39;wind&#39; }
+
+      ];
+
+      document.getElementById(&#39;outfit-card-display&#39;).innerHTML = outfitSlots.map(s =&gt; `
+
+        &lt;div class=&quot;p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.06] dark:border-white/[0.08]&quot;&gt;
+
+          &lt;div class=&quot;flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1&quot;&gt;
+
+            &lt;i data-lucide=&quot;${s.icon}&quot; class=&quot;w-3.5 h-3.5 text-amber-500&quot;&gt;&lt;/i&gt;
+
+            &lt;span&gt;${s.label}&lt;/span&gt;
+
+          &lt;/div&gt;
+
+          &lt;div class=&quot;text-sm font-semibold ${s.val ? &#39;&#39; : &#39;text-slate-400 font-normal&#39;}&quot;&gt;${s.val ? escapeHtml(s.val) : &#39;Не указано&#39;}&lt;/div&gt;
+
+        &lt;/div&gt;
+
+      `).join(&#39;&#39;);
+
+
+
+      // EXPENSES
+
+      document.getElementById(&#39;btn-toggle-currency&#39;).textContent = `Валюта: ${state.currency}`;
+
+      const allTotal = state.expenses.reduce((s, e) =&gt; s + (Number(e.amount) || 0), 0);
+
+      document.getElementById(&#39;exp-today-total&#39;).textContent = fmtMoney(expToday);
+
+      document.getElementById(&#39;exp-all-total&#39;).textContent = fmtMoney(allTotal);
+
+
+
+      const catTotals = {};
+
+      state.expenses.forEach(e =&gt; {
+
+        catTotals[e.category] = (catTotals[e.category] || 0) + (Number(e.amount) || 0);
+
+      });
+
+      const sortedCats = Object.entries(catTotals).sort((a, b) =&gt; b[1] - a[1]);
+
+      document.getElementById(&#39;exp-top-cat&#39;).textContent = sortedCats.length ? `${sortedCats[0][0]} (${fmtMoney(sortedCats[0][1])})` : &#39;—&#39;;
+
+
+
+      document.getElementById(&#39;exp-categories-bars&#39;).innerHTML = sortedCats.length
+
+        ? sortedCats.map(([cat, sum]) =&gt; {
+
+          const share = allTotal &gt; 0 ? Math.round((sum / allTotal) * 100) : 0;
+
+          return `
+
+            &lt;div class=&quot;space-y-1&quot;&gt;
+
+              &lt;div class=&quot;flex justify-between text-xs&quot;&gt;
+
+                &lt;span class=&quot;font-semibold&quot;&gt;${escapeHtml(cat)}&lt;/span&gt;
+
+                &lt;span class=&quot;tabular-nums text-slate-600 dark:text-slate-300 font-semibold&quot;&gt;${fmtMoney(sum)} (${share}%)&lt;/span&gt;
+
+              &lt;/div&gt;
+
+              &lt;div class=&quot;w-full h-2.5 bg-black/[0.06] dark:bg-white/[0.08] rounded-full overflow-hidden&quot;&gt;
+
+                &lt;div class=&quot;h-full bg-gradient-to-r from-[#f43f5e] to-[#fb923c] rounded-full&quot; style=&quot;width: ${share}%&quot;&gt;&lt;/div&gt;
+
+              &lt;/div&gt;
+
+            &lt;/div&gt;
+
+          `;
+
+        }).join(&#39;&#39;)
+
+        : `&lt;div class=&quot;text-xs text-slate-400 text-center py-6&quot;&gt;Пока нет трат.&lt;/div&gt;`;
+
+
+
+      document.getElementById(&#39;exp-list&#39;).innerHTML = state.expenses.length
+
+        ? state.expenses.map(e =&gt; `
+
+          &lt;div class=&quot;ios-press flex items-center gap-3 p-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.06] dark:border-white/[0.08]&quot;&gt;
+
+            &lt;span class=&quot;w-9 h-9 rounded-xl bg-rose-500/12 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0&quot;&gt;
+
+              &lt;i data-lucide=&quot;receipt&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt;
+
+            &lt;/span&gt;
+
+            &lt;div class=&quot;flex-1 min-w-0&quot;&gt;
+
+              &lt;div class=&quot;text-sm font-semibold truncate&quot;&gt;${escapeHtml(e.title)}&lt;/div&gt;
+
+              &lt;div class=&quot;text-[11px] text-slate-500 dark:text-slate-400&quot;&gt;${escapeHtml(e.category)} • ${escapeHtml(e.date)}&lt;/div&gt;
+
+            &lt;/div&gt;
+
+            &lt;div class=&quot;text-sm font-bold text-rose-600 dark:text-rose-400 tabular-nums shrink-0&quot;&gt;-${fmtMoney(e.amount)}&lt;/div&gt;
+
+            &lt;button data-del-exp=&quot;${e.id}&quot; class=&quot;ios-press p-1.5 rounded-full hover:bg-rose-500/15 text-slate-400 hover:text-rose-600 shrink-0&quot; title=&quot;Удалить&quot;&gt;
+
+              &lt;i data-lucide=&quot;trash-2&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt;
+
+            &lt;/button&gt;
+
+          &lt;/div&gt;
+
+        `).join(&#39;&#39;)
+
+        : `&lt;div class=&quot;text-xs text-slate-400 text-center py-6&quot;&gt;Нажмите «Добавить трату», чтобы начать учёт.&lt;/div&gt;`;
+
+
+
+      // HABITS
+
+      document.getElementById(&#39;habits-tbody&#39;).innerHTML = state.habits.length
+
+        ? state.habits.map(h =&gt; `
+
+          &lt;tr class=&quot;border-b border-black/[0.05] dark:border-white/[0.06] last:border-0&quot;&gt;
+
+            &lt;td class=&quot;py-2.5 pr-3 font-medium text-xs sm:text-sm&quot;&gt;${escapeHtml(h.name)}&lt;/td&gt;
+
+            ${h.days.map((checked, di) =&gt; `
+
+              &lt;td class=&quot;text-center py-2&quot;&gt;
+
+                &lt;button data-habit=&quot;${h.id}&quot; data-hday=&quot;${di}&quot; class=&quot;ios-press w-7 h-7 rounded-xl inline-flex items-center justify-center ${
+
+                  checked ? &#39;bg-emerald-500 text-white shadow-sm shadow-emerald-500/30 check-pop&#39; : &#39;bg-black/[0.05] dark:bg-white/[0.08] text-transparent&#39;
+
+                }&quot;&gt;
+
+                  &lt;i data-lucide=&quot;check&quot; class=&quot;w-3.5 h-3.5 stroke-[3]&quot;&gt;&lt;/i&gt;
+
+                &lt;/button&gt;
+
+              &lt;/td&gt;
+
+            `).join(&#39;&#39;)}
+
+            &lt;td class=&quot;text-right&quot;&gt;
+
+              &lt;button data-del-habit=&quot;${h.id}&quot; class=&quot;ios-press p-1 text-slate-400 hover:text-rose-500&quot; title=&quot;Удалить&quot;&gt;
+
+                &lt;i data-lucide=&quot;x&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt;
+
+              &lt;/button&gt;
+
+            &lt;/td&gt;
+
+          &lt;/tr&gt;
+
+        `).join(&#39;&#39;)
+
+        : `&lt;tr&gt;&lt;td colspan=&quot;9&quot; class=&quot;py-4 text-center text-xs text-slate-400&quot;&gt;Нет привычек.&lt;/td&gt;&lt;/tr&gt;`;
+
+
+
+      // NOTES
+
+      document.getElementById(&#39;notes-grid&#39;).innerHTML = state.notes.length
+
+        ? state.notes.map(n =&gt; `
+
+          &lt;div class=&quot;liquid-glass ios-squircle p-4 flex flex-col justify-between gap-3&quot;&gt;
+
+            &lt;div&gt;
+
+              &lt;div class=&quot;flex items-start justify-between gap-2 mb-1.5&quot;&gt;
+
+                &lt;h4 class=&quot;font-semibold text-sm leading-tight tracking-tight&quot;&gt;${escapeHtml(n.title)}&lt;/h4&gt;
+
+                &lt;button data-del-note=&quot;${n.id}&quot; class=&quot;ios-press p-1 -mr-1 -mt-1 text-slate-400 hover:text-rose-500 shrink-0&quot; title=&quot;Удалить&quot;&gt;
+
+                  &lt;i data-lucide=&quot;trash-2&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt;
+
+                &lt;/button&gt;
+
+              &lt;/div&gt;
+
+              &lt;p class=&quot;text-xs text-slate-600 dark:text-slate-300 whitespace-pre-line leading-relaxed&quot;&gt;${escapeHtml(n.body)}&lt;/p&gt;
+
+            &lt;/div&gt;
+
+            &lt;div class=&quot;text-[10px] text-slate-400 pt-2 border-t border-black/[0.05] dark:border-white/[0.08]&quot;&gt;Обновлено: ${escapeHtml(n.updated)}&lt;/div&gt;
+
+          &lt;/div&gt;
+
+        `).join(&#39;&#39;)
+
+        : `&lt;div class=&quot;sm:col-span-2 lg:col-span-3 liquid-glass ios-squircle p-6 text-center text-sm text-slate-400&quot;&gt;Заметок пока нет.&lt;/div&gt;`;
+
+
+
+      bindDynamicListeners();
+
+      if (window.lucide) lucide.createIcons();
+
+      requestAnimationFrame(updateSlidingIndicators);
+
+    }
+
+
+
+    function openLessonModal(lesson = null) {
+
+      const isEdit = Boolean(lesson);
+
+      const dayVal = isEdit ? lesson.day : state.selectedDayIdx;
+
+      openModal(isEdit ? &#39;Изменить пару&#39; : &#39;Добавить пару&#39;, `
+
+        &lt;form id=&quot;lesson-form&quot; class=&quot;space-y-3&quot;&gt;
+
+          &lt;div&gt;
+
+            &lt;label class=&quot;block text-xs font-medium text-slate-500 mb-1&quot;&gt;День недели&lt;/label&gt;
+
+            &lt;select id=&quot;lf-day&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot;&gt;
+
+              ${DAYS.map((d, i) =&gt; `&lt;option value=&quot;${i}&quot; ${i === dayVal ? &#39;selected&#39; : &#39;&#39;}&gt;${DAYS_FULL[i]}&lt;/option&gt;`).join(&#39;&#39;)}
+
+            &lt;/select&gt;
+
+          &lt;/div&gt;
+
+          &lt;div class=&quot;grid grid-cols-2 gap-3&quot;&gt;
+
+            &lt;div&gt;
+
+              &lt;label class=&quot;block text-xs font-medium text-slate-500 mb-1&quot;&gt;Начало&lt;/label&gt;
+
+              &lt;input id=&quot;lf-start&quot; type=&quot;time&quot; required value=&quot;${isEdit ? lesson.start : &#39;09:00&#39;}&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+            &lt;/div&gt;
+
+            &lt;div&gt;
+
+              &lt;label class=&quot;block text-xs font-medium text-slate-500 mb-1&quot;&gt;Конец&lt;/label&gt;
+
+              &lt;input id=&quot;lf-end&quot; type=&quot;time&quot; required value=&quot;${isEdit ? lesson.end : &#39;10:30&#39;}&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+            &lt;/div&gt;
+
+          &lt;/div&gt;
+
+          &lt;div&gt;
+
+            &lt;label class=&quot;block text-xs font-medium text-slate-500 mb-1&quot;&gt;Предмет&lt;/label&gt;
+
+            &lt;input id=&quot;lf-subject&quot; type=&quot;text&quot; required value=&quot;${isEdit ? escapeHtml(lesson.subject) : &#39;&#39;}&quot; placeholder=&quot;Например, Информатика&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;/div&gt;
+
+          &lt;div class=&quot;grid grid-cols-2 gap-3&quot;&gt;
+
+            &lt;div&gt;
+
+              &lt;label class=&quot;block text-xs font-medium text-slate-500 mb-1&quot;&gt;Тип&lt;/label&gt;
+
+              &lt;select id=&quot;lf-type&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot;&gt;
+
+                ${[&#39;Лекция&#39;, &#39;Практика&#39;, &#39;Семинар&#39;].map(t =&gt; `&lt;option value=&quot;${t}&quot; ${isEdit &amp;&amp; lesson.type === t ? &#39;selected&#39; : &#39;&#39;}&gt;${t}&lt;/option&gt;`).join(&#39;&#39;)}
+
+              &lt;/select&gt;
+
+            &lt;/div&gt;
+
+            &lt;div&gt;
+
+              &lt;label class=&quot;block text-xs font-medium text-slate-500 mb-1&quot;&gt;Аудитория&lt;/label&gt;
+
+              &lt;input id=&quot;lf-room&quot; type=&quot;text&quot; value=&quot;${isEdit ? escapeHtml(lesson.room) : &#39;&#39;}&quot; placeholder=&quot;Ауд. 204 / Онлайн&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+            &lt;/div&gt;
+
+          &lt;/div&gt;
+
+          &lt;div&gt;
+
+            &lt;label class=&quot;block text-xs font-medium text-slate-500 mb-1&quot;&gt;Преподаватель&lt;/label&gt;
+
+            &lt;input id=&quot;lf-teacher&quot; type=&quot;text&quot; value=&quot;${isEdit ? escapeHtml(lesson.teacher) : &#39;&#39;}&quot; placeholder=&quot;ФИО или кафедра&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;/div&gt;
+
+          &lt;button type=&quot;submit&quot; class=&quot;ios-press w-full py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-md shadow-blue-500/25 mt-2&quot;&gt;
+
+            ${isEdit ? &#39;Сохранить изменения&#39; : &#39;Добавить в расписание&#39;}
+
+          &lt;/button&gt;
+
+        &lt;/form&gt;
+
+      `);
+
+      document.getElementById(&#39;lesson-form&#39;).addEventListener(&#39;submit&#39;, e =&gt; {
+
+        e.preventDefault();
+
+        const item = {
+
+          id: isEdit ? lesson.id : uid(&#39;l&#39;),
+
+          day: Number(document.getElementById(&#39;lf-day&#39;).value),
+
+          start: document.getElementById(&#39;lf-start&#39;).value,
+
+          end: document.getElementById(&#39;lf-end&#39;).value,
+
+          subject: document.getElementById(&#39;lf-subject&#39;).value.trim(),
+
+          type: document.getElementById(&#39;lf-type&#39;).value,
+
+          room: document.getElementById(&#39;lf-room&#39;).value.trim(),
+
+          teacher: document.getElementById(&#39;lf-teacher&#39;).value.trim(),
+
+        };
+
+        if (isEdit) state.lessons = state.lessons.map(x =&gt; x.id === item.id ? item : x);
+
+        else state.lessons.push(item);
+
+        state.selectedDayIdx = item.day;
+
+        saveState();
+
+        closeModal();
+
+        render();
+
+        showToast(isEdit ? &#39;Пара обновлена&#39; : &#39;Пара добавлена&#39;);
+
+      });
+
+    }
+
+
+
+    function openTaskModal() {
+
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      openModal(&#39;Новая задача&#39;, `
+
+        &lt;form id=&quot;task-modal-form&quot; class=&quot;space-y-3&quot;&gt;
+
+          &lt;input id=&quot;tf-title&quot; type=&quot;text&quot; required placeholder=&quot;Что нужно сделать&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;div class=&quot;grid grid-cols-2 gap-3&quot;&gt;
+
+            &lt;input id=&quot;tf-tag&quot; type=&quot;text&quot; placeholder=&quot;Предмет / тег&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+            &lt;select id=&quot;tf-priority&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot;&gt;
+
+              &lt;option value=&quot;high&quot;&gt;Высокий&lt;/option&gt;
+
+              &lt;option value=&quot;medium&quot; selected&gt;Средний&lt;/option&gt;
+
+              &lt;option value=&quot;low&quot;&gt;Низкий&lt;/option&gt;
+
+            &lt;/select&gt;
+
+          &lt;/div&gt;
+
+          &lt;input id=&quot;tf-due&quot; type=&quot;date&quot; value=&quot;${todayIso}&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;button type=&quot;submit&quot; class=&quot;ios-press w-full py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-md shadow-blue-500/25&quot;&gt;Сохранить задачу&lt;/button&gt;
+
+        &lt;/form&gt;
+
+      `);
+
+      document.getElementById(&#39;task-modal-form&#39;).addEventListener(&#39;submit&#39;, e =&gt; {
+
+        e.preventDefault();
+
+        state.tasks.unshift({
+
+          id: uid(&#39;t&#39;),
+
+          title: document.getElementById(&#39;tf-title&#39;).value.trim(),
+
+          tag: document.getElementById(&#39;tf-tag&#39;).value.trim() || &#39;Личное&#39;,
+
+          priority: document.getElementById(&#39;tf-priority&#39;).value,
+
+          due: document.getElementById(&#39;tf-due&#39;).value,
+
+          done: false
+
+        });
+
+        saveState();
+
+        closeModal();
+
+        render();
+
+        showToast(&#39;Задача добавлена&#39;);
+
+      });
+
+    }
+
+
+
+    function openExpenseModal() {
+
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      openModal(&#39;Добавить трату&#39;, `
+
+        &lt;form id=&quot;exp-form&quot; class=&quot;space-y-3&quot;&gt;
+
+          &lt;input id=&quot;ef-title&quot; type=&quot;text&quot; required placeholder=&quot;На что потрачено (например, обед)&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;div class=&quot;grid grid-cols-2 gap-3&quot;&gt;
+
+            &lt;input id=&quot;ef-amount&quot; type=&quot;number&quot; min=&quot;1&quot; step=&quot;any&quot; required placeholder=&quot;Сумма (${state.currency})&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+            &lt;select id=&quot;ef-cat&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot;&gt;
+
+              ${EXPENSE_CATS.map(c =&gt; `&lt;option value=&quot;${c}&quot;&gt;${c}&lt;/option&gt;`).join(&#39;&#39;)}
+
+            &lt;/select&gt;
+
+          &lt;/div&gt;
+
+          &lt;input id=&quot;ef-date&quot; type=&quot;date&quot; required value=&quot;${todayIso}&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;button type=&quot;submit&quot; class=&quot;ios-press w-full py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-md shadow-blue-500/25&quot;&gt;Сохранить расход&lt;/button&gt;
+
+        &lt;/form&gt;
+
+      `);
+
+      document.getElementById(&#39;exp-form&#39;).addEventListener(&#39;submit&#39;, e =&gt; {
+
+        e.preventDefault();
+
+        state.expenses.unshift({
+
+          id: uid(&#39;e&#39;),
+
+          title: document.getElementById(&#39;ef-title&#39;).value.trim(),
+
+          amount: Number(document.getElementById(&#39;ef-amount&#39;).value),
+
+          category: document.getElementById(&#39;ef-cat&#39;).value,
+
+          date: document.getElementById(&#39;ef-date&#39;).value
+
+        });
+
+        saveState();
+
+        closeModal();
+
+        render();
+
+        showToast(&#39;Расход добавлен&#39;);
+
+      });
+
+    }
+
+
+
+    function openOutfitModal() {
+
+      const idx = state.selectedOutfitDay;
+
+      const o = state.outfits[idx] || {};
+
+      openModal(`Образ на ${DAYS_FULL[idx].toLowerCase()}`, `
+
+        &lt;form id=&quot;outfit-form&quot; class=&quot;space-y-3&quot;&gt;
+
+          &lt;div&gt;
+
+            &lt;label class=&quot;block text-xs font-medium text-slate-500 mb-1&quot;&gt;Верх&lt;/label&gt;
+
+            &lt;input id=&quot;of-top&quot; type=&quot;text&quot; value=&quot;${escapeHtml(o.top)}&quot; placeholder=&quot;Футболка, рубашка, худи...&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;/div&gt;
+
+          &lt;div&gt;
+
+            &lt;label class=&quot;block text-xs font-medium text-slate-500 mb-1&quot;&gt;Низ&lt;/label&gt;
+
+            &lt;input id=&quot;of-bottom&quot; type=&quot;text&quot; value=&quot;${escapeHtml(o.bottom)}&quot; placeholder=&quot;Джинсы, брюки...&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;/div&gt;
+
+          &lt;div&gt;
+
+            &lt;label class=&quot;block text-xs font-medium text-slate-500 mb-1&quot;&gt;Обувь&lt;/label&gt;
+
+            &lt;input id=&quot;of-shoes&quot; type=&quot;text&quot; value=&quot;${escapeHtml(o.shoes)}&quot; placeholder=&quot;Кроссовки, ботинки...&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;/div&gt;
+
+          &lt;div&gt;
+
+            &lt;label class=&quot;block text-xs font-medium text-slate-500 mb-1&quot;&gt;Верхняя одежда&lt;/label&gt;
+
+            &lt;input id=&quot;of-outer&quot; type=&quot;text&quot; value=&quot;${escapeHtml(o.outer)}&quot; placeholder=&quot;Куртка, пальто...&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;/div&gt;
+
+          &lt;button type=&quot;submit&quot; class=&quot;ios-press w-full py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-md shadow-blue-500/25&quot;&gt;Сохранить образ&lt;/button&gt;
+
+        &lt;/form&gt;
+
+      `);
+
+      document.getElementById(&#39;outfit-form&#39;).addEventListener(&#39;submit&#39;, e =&gt; {
+
+        e.preventDefault();
+
+        state.outfits[idx] = {
+
+          top: document.getElementById(&#39;of-top&#39;).value.trim(),
+
+          bottom: document.getElementById(&#39;of-bottom&#39;).value.trim(),
+
+          shoes: document.getElementById(&#39;of-shoes&#39;).value.trim(),
+
+          outer: document.getElementById(&#39;of-outer&#39;).value.trim()
+
+        };
+
+        saveState();
+
+        closeModal();
+
+        render();
+
+        showToast(&#39;Образ сохранён&#39;);
+
+      });
+
+    }
+
+
+
+    function openMissedModal() {
+
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      openModal(&#39;Пропуск или тема лекции&#39;, `
+
+        &lt;form id=&quot;missed-form&quot; class=&quot;space-y-3&quot;&gt;
+
+          &lt;div class=&quot;grid grid-cols-2 gap-3&quot;&gt;
+
+            &lt;input id=&quot;mf-date&quot; type=&quot;date&quot; required value=&quot;${todayIso}&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+            &lt;select id=&quot;mf-status&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot;&gt;
+
+              &lt;option value=&quot;missed&quot;&gt;Пропустил лекцию&lt;/option&gt;
+
+              &lt;option value=&quot;unwritten&quot;&gt;Не написал конспект&lt;/option&gt;
+
+              &lt;option value=&quot;done&quot;&gt;Уже дописал / готово&lt;/option&gt;
+
+            &lt;/select&gt;
+
+          &lt;/div&gt;
+
+          &lt;input id=&quot;mf-subject&quot; type=&quot;text&quot; required placeholder=&quot;Предмет (например, Информатика)&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;input id=&quot;mf-topic&quot; type=&quot;text&quot; required placeholder=&quot;Какая была тема в тот день&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;input id=&quot;mf-note&quot; type=&quot;text&quot; placeholder=&quot;Заметка (у кого взять фото и т. д.)&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;button type=&quot;submit&quot; class=&quot;ios-press w-full py-3 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold shadow-sm&quot;&gt;Сохранить&lt;/button&gt;
+
+        &lt;/form&gt;
+
+      `);
+
+      document.getElementById(&#39;missed-form&#39;).addEventListener(&#39;submit&#39;, e =&gt; {
+
+        e.preventDefault();
+
+        state.missedLectures.unshift({
+
+          id: uid(&#39;m&#39;),
+
+          date: document.getElementById(&#39;mf-date&#39;).value,
+
+          status: document.getElementById(&#39;mf-status&#39;).value,
+
+          subject: document.getElementById(&#39;mf-subject&#39;).value.trim(),
+
+          topic: document.getElementById(&#39;mf-topic&#39;).value.trim(),
+
+          note: document.getElementById(&#39;mf-note&#39;).value.trim()
+
+        });
+
+        saveState(); closeModal(); render(); showToast(&#39;Лекция записана&#39;);
+
+      });
+
+    }
+
+
+
+    function openPracticeModal() {
+
+      openModal(&#39;Несданная практика / работа&#39;, `
+
+        &lt;form id=&quot;practice-form&quot; class=&quot;space-y-3&quot;&gt;
+
+          &lt;input id=&quot;pf-subject&quot; type=&quot;text&quot; required placeholder=&quot;Предмет (например, Программирование)&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;input id=&quot;pf-title&quot; type=&quot;text&quot; required placeholder=&quot;Название (например, Практическая №3)&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;div class=&quot;grid grid-cols-2 gap-3&quot;&gt;
+
+            &lt;select id=&quot;pf-status&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot;&gt;
+
+              &lt;option value=&quot;pending&quot;&gt;Не сдано&lt;/option&gt;
+
+              &lt;option value=&quot;in_progress&quot;&gt;В процессе&lt;/option&gt;
+
+              &lt;option value=&quot;done&quot;&gt;Сдано&lt;/option&gt;
+
+            &lt;/select&gt;
+
+            &lt;input id=&quot;pf-due&quot; type=&quot;date&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;/div&gt;
+
+          &lt;input id=&quot;pf-note&quot; type=&quot;text&quot; placeholder=&quot;Комментарий (что осталось сделать)&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;button type=&quot;submit&quot; class=&quot;ios-press w-full py-3 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-sm font-semibold shadow-sm&quot;&gt;Добавить практику&lt;/button&gt;
+
+        &lt;/form&gt;
+
+      `);
+
+      document.getElementById(&#39;practice-form&#39;).addEventListener(&#39;submit&#39;, e =&gt; {
+
+        e.preventDefault();
+
+        state.practices.unshift({
+
+          id: uid(&#39;pr&#39;),
+
+          subject: document.getElementById(&#39;pf-subject&#39;).value.trim(),
+
+          title: document.getElementById(&#39;pf-title&#39;).value.trim(),
+
+          status: document.getElementById(&#39;pf-status&#39;).value,
+
+          due: document.getElementById(&#39;pf-due&#39;).value,
+
+          note: document.getElementById(&#39;pf-note&#39;).value.trim()
+
+        });
+
+        saveState(); closeModal(); render(); showToast(&#39;Практика добавлена&#39;);
+
+      });
+
+    }
+
+
+
+    function openGlassSettingsModal() {
+
+      const pct = Math.max(25, Math.min(92, Number(state.glassOpacity) || 62));
+
+      openModal(&#39;Стиль стекла (iOS 27)&#39;, `
+
+        &lt;div class=&quot;space-y-4&quot;&gt;
+
+          &lt;p class=&quot;text-xs text-slate-500 dark:text-slate-400&quot;&gt;Настройте прозрачность и размытие карточек — от ультра-прозрачного Liquid Glass до плотного матового.&lt;/p&gt;
+
+          &lt;div class=&quot;p-4 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06]&quot;&gt;
+
+            &lt;div class=&quot;flex items-center justify-between text-xs font-semibold mb-2.5&quot;&gt;
+
+              &lt;span&gt;Прозрачность стекла&lt;/span&gt;
+
+              &lt;span id=&quot;modal-glass-pct&quot; class=&quot;tabular-nums text-brand-600&quot;&gt;${pct}%&lt;/span&gt;
+
+            &lt;/div&gt;
+
+            &lt;input id=&quot;glass-slider-modal&quot; type=&quot;range&quot; min=&quot;25&quot; max=&quot;92&quot; value=&quot;${pct}&quot; class=&quot;ios-slider w-full&quot; /&gt;
+
+            &lt;div class=&quot;flex justify-between text-[10px] text-slate-400 mt-1.5&quot;&gt;&lt;span&gt;Прозрачное&lt;/span&gt;&lt;span&gt;Матовое&lt;/span&gt;&lt;/div&gt;
+
+          &lt;/div&gt;
+
+          &lt;div class=&quot;grid grid-cols-3 gap-2&quot;&gt;
+
+            &lt;button data-preset=&quot;32&quot; class=&quot;glass-preset ios-press py-2 rounded-xl text-xs font-semibold bg-black/[0.05] dark:bg-white/[0.08]&quot;&gt;Clear&lt;/button&gt;
+
+            &lt;button data-preset=&quot;62&quot; class=&quot;glass-preset ios-press py-2 rounded-xl text-xs font-semibold bg-black/[0.05] dark:bg-white/[0.08]&quot;&gt;Regular&lt;/button&gt;
+
+            &lt;button data-preset=&quot;86&quot; class=&quot;glass-preset ios-press py-2 rounded-xl text-xs font-semibold bg-black/[0.05] dark:bg-white/[0.08]&quot;&gt;Tinted&lt;/button&gt;
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+      `);
+
+      const slider = document.getElementById(&#39;glass-slider-modal&#39;);
+
+      slider.addEventListener(&#39;input&#39;, e =&gt; {
+
+        state.glassOpacity = Number(e.target.value);
+
+        document.getElementById(&#39;modal-glass-pct&#39;).textContent = `${state.glassOpacity}%`;
+
+        applyGlassAndTheme();
+
+        saveState();
+
+      });
+
+      document.querySelectorAll(&#39;.glass-preset&#39;).forEach(btn =&gt; {
+
+        btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+          state.glassOpacity = Number(btn.dataset.preset);
+
+          slider.value = String(state.glassOpacity);
+
+          document.getElementById(&#39;modal-glass-pct&#39;).textContent = `${state.glassOpacity}%`;
+
+          applyGlassAndTheme();
+
+          saveState();
+
+        });
+
+      });
+
+    }
+
+
+
+    function openImportExportModal() {
+
+      openModal(&#39;Импорт и экспорт данных&#39;, `
+
+        &lt;div class=&quot;space-y-4 text-xs&quot;&gt;
+
+          &lt;div class=&quot;p-3.5 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 leading-relaxed&quot;&gt;
+
+            Загрузите расписание из файла &lt;strong&gt;.json&lt;/strong&gt; (например, выгруженного вашим Python-скриптом) или &lt;strong&gt;.ics&lt;/strong&gt;. Данные сохраняются в браузере на этом устройстве.
+
+          &lt;/div&gt;
+
+          &lt;div class=&quot;space-y-2&quot;&gt;
+
+            &lt;label class=&quot;block font-semibold text-slate-700 dark:text-slate-200&quot;&gt;Загрузить файл (.json или .ics)&lt;/label&gt;
+
+            &lt;input id=&quot;import-file-input&quot; type=&quot;file&quot; accept=&quot;.json,.ics&quot; class=&quot;w-full text-xs file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100&quot; /&gt;
+
+          &lt;/div&gt;
+
+          &lt;div class=&quot;grid grid-cols-2 gap-2 pt-2 border-t border-black/[0.06] dark:border-white/[0.08]&quot;&gt;
+
+            &lt;button id=&quot;btn-dl-json&quot; class=&quot;ios-press px-3 py-2.5 rounded-full border border-black/[0.1] dark:border-white/[0.15] font-semibold hover:bg-black/[0.04] flex items-center justify-center gap-1.5&quot;&gt;
+
+              &lt;i data-lucide=&quot;file-json&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt; Бэкап .json
+
+            &lt;/button&gt;
+
+            &lt;button id=&quot;btn-dl-ics-modal&quot; class=&quot;ios-press px-3 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold flex items-center justify-center gap-1.5 shadow-sm&quot;&gt;
+
+              &lt;i data-lucide=&quot;calendar-plus&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt; Экспорт .ics
+
+            &lt;/button&gt;
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+      `);
+
+
+
+      document.getElementById(&#39;btn-dl-json&#39;).addEventListener(&#39;click&#39;, exportJson);
+
+      document.getElementById(&#39;btn-dl-ics-modal&#39;).addEventListener(&#39;click&#39;, exportIcs);
+
+      document.getElementById(&#39;import-file-input&#39;).addEventListener(&#39;change&#39;, e =&gt; {
+
+        const file = e.target.files[0];
+
+        if (!file) return;
+
+        const reader = new FileReader();
+
+        reader.onload = () =&gt; {
+
+          const text = String(reader.result || &#39;&#39;);
+
+          try {
+
+            if (file.name.toLowerCase().endsWith(&#39;.json&#39;)) {
+
+              const parsed = JSON.parse(text);
+
+              if (Array.isArray(parsed)) state.lessons = parsed;
+
+              else if (parsed &amp;&amp; typeof parsed === &#39;object&#39;) {
+
+                Object.keys(parsed).forEach(k =&gt; { if (k in state) state[k] = parsed[k]; });
+
+              }
+
+              saveState(); closeModal(); render(); showToast(&#39;JSON импортирован&#39;);
+
+            } else if (file.name.toLowerCase().endsWith(&#39;.ics&#39;)) {
+
+              const imported = parseIcsToLessons(text);
+
+              if (!imported.length) { showToast(&#39;В ICS не найдено событий&#39;); return; }
+
+              state.lessons = imported;
+
+              saveState(); closeModal(); render(); showToast(`Импортировано пар: ${imported.length}`);
+
+            }
+
+          } catch (err) {
+
+            showToast(&#39;Ошибка чтения файла&#39;);
+
+          }
+
+        };
+
+        reader.readAsText(file);
+
+      });
+
+    }
+
+
+
+    function parseIcsToLessons(icsText) {
+
+      const blocks = icsText.split(&#39;BEGIN:VEVENT&#39;).slice(1);
+
+      const out = [];
+
+      for (const block of blocks) {
+
+        const summary = (block.match(/SUMMARY:(.*)/) || [])[1]?.trim() || &#39;Пара&#39;;
+
+        const location = (block.match(/LOCATION:(.*)/) || [])[1]?.trim() || &#39;&#39;;
+
+        const dtStart = (block.match(/DTSTART[^:]*:(\d{8}T\d{4})/) || [])[1];
+
+        const dtEnd = (block.match(/DTEND[^:]*:(\d{8}T\d{4})/) || [])[1];
+
+        if (!dtStart) continue;
+
+        const jsDay = new Date(Number(dtStart.slice(0,4)), Number(dtStart.slice(4,6))-1, Number(dtStart.slice(6,8))).getDay();
+
+        const dayIdx = jsDay === 0 ? 6 : jsDay - 1;
+
+        if (dayIdx &gt; 5) continue;
+
+        const hh = dtStart.slice(9,11), mm = dtStart.slice(11,13);
+
+        const eh = dtEnd ? dtEnd.slice(9,11) : hh, em = dtEnd ? dtEnd.slice(11,13) : mm;
+
+        out.push({
+
+          id: uid(&#39;ics&#39;), day: dayIdx, start: `${hh}:${mm}`, end: `${eh}:${em}`,
+
+          subject: summary.replace(/\\,/g, &#39;,&#39;),
+
+          type: summary.toLowerCase().includes(&#39;лекц&#39;) ? &#39;Лекция&#39; : &#39;Практика&#39;,
+
+          room: location.replace(/\\,/g, &#39;,&#39;), teacher: &#39;&#39;
+
+        });
+
+      }
+
+      return out;
+
+    }
+
+
+
+    function exportJson() {
+
+      triggerDownload(new Blob([JSON.stringify(state, null, 2)], { type: &#39;application/json&#39; }), &#39;rgsu_planner_backup.json&#39;);
+
+      showToast(&#39;Бэкап .json скачан&#39;);
+
+    }
+
+
+
+    function exportIcs() {
+
+      const lines = [&#39;BEGIN:VCALENDAR&#39;,&#39;VERSION:2.0&#39;,&#39;PRODID:-//MyRGSUPlanner//RU&#39;,&#39;CALSCALE:GREGORIAN&#39;];
+
+      const baseMonday = new Date(2027, 0, 11);
+
+      state.lessons.forEach(l =&gt; {
+
+        const dt = new Date(baseMonday); dt.setDate(baseMonday.getDate() + l.day);
+
+        const ymd = `${dt.getFullYear()}${String(dt.getMonth()+1).padStart(2,&#39;0&#39;)}${String(dt.getDate()).padStart(2,&#39;0&#39;)}`;
+
+        lines.push(&#39;BEGIN:VEVENT&#39;, `UID:${l.id}@rgsu-planner`, `SUMMARY:${l.subject} (${l.type})`,
+
+          `LOCATION:${l.room || &#39;&#39;}`, `DESCRIPTION:${l.teacher || &#39;&#39;}`,
+
+          `DTSTART:${ymd}T${l.start.replace(&#39;:&#39;,&#39;&#39;)}00`, `DTEND:${ymd}T${l.end.replace(&#39;:&#39;,&#39;&#39;)}00`,
+
+          &#39;RRULE:FREQ=WEEKLY&#39;, &#39;END:VEVENT&#39;);
+
+      });
+
+      lines.push(&#39;END:VCALENDAR&#39;);
+
+      triggerDownload(new Blob([lines.join(&#39;\r\n&#39;)], { type: &#39;text/calendar;charset=utf-8&#39; }), &#39;rgsu_schedule.ics&#39;);
+
+      showToast(&#39;Файл .ics скачан&#39;);
+
+    }
+
+
+
+    function triggerDownload(blob, filename) {
+
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement(&#39;a&#39;);
+
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+
+      setTimeout(() =&gt; URL.revokeObjectURL(url), 1000);
+
+    }
+
+
+
+    function bindDynamicListeners() {
+
+      document.querySelectorAll(&#39;.day-pill&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        state.selectedDayIdx = Number(btn.dataset.day); saveState(); render();
+
+      }));
+
+      document.querySelectorAll(&#39;[data-edit-lesson]&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        const item = state.lessons.find(l =&gt; l.id === btn.dataset.editLesson);
+
+        if (item) openLessonModal(item);
+
+      }));
+
+      document.querySelectorAll(&#39;[data-del-lesson]&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        state.lessons = state.lessons.filter(l =&gt; l.id !== btn.dataset.delLesson); saveState(); render(); showToast(&#39;Пара удалена&#39;);
+
+      }));
+
+      document.querySelectorAll(&#39;[data-toggle-task]&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        state.tasks = state.tasks.map(t =&gt; t.id === btn.dataset.toggleTask ? { ...t, done: !t.done } : t); saveState(); render();
+
+      }));
+
+      document.querySelectorAll(&#39;[data-del-task]&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        state.tasks = state.tasks.filter(t =&gt; t.id !== btn.dataset.delTask); saveState(); render(); showToast(&#39;Задача удалена&#39;);
+
+      }));
+
+      document.querySelectorAll(&#39;[data-toggle-prayer]&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        state.prayers = state.prayers.map(p =&gt; p.id === btn.dataset.togglePrayer ? { ...p, done: !p.done } : p); saveState(); render();
+
+      }));
+
+      document.querySelectorAll(&#39;[data-scr-add]&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        const id = btn.dataset.scrAdd, add = Number(btn.dataset.scrMin);
+
+        state.screenTime = state.screenTime.map(x =&gt; x.id === id ? { ...x, minutes: (Number(x.minutes)||0) + add } : x);
+
+        saveState(); render();
+
+      }));
+
+      document.querySelectorAll(&#39;[data-scr-del]&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        state.screenTime = state.screenTime.filter(x =&gt; x.id !== btn.dataset.scrDel); saveState(); render();
+
+      }));
+
+      document.querySelectorAll(&#39;[data-outfit-day]&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        state.selectedOutfitDay = Number(btn.dataset.outfitDay); saveState(); render();
+
+      }));
+
+      document.querySelectorAll(&#39;[data-del-exp]&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        state.expenses = state.expenses.filter(e =&gt; e.id !== btn.dataset.delExp); saveState(); render(); showToast(&#39;Удалено&#39;);
+
+      }));
+
+      document.querySelectorAll(&#39;[data-habit]&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        const id = btn.dataset.habit, di = Number(btn.dataset.hday);
+
+        state.habits = state.habits.map(h =&gt; {
+
+          if (h.id !== id) return h;
+
+          const days = [...h.days]; days[di] = !days[di]; return { ...h, days };
+
+        });
+
+        saveState(); render();
+
+      }));
+
+      document.querySelectorAll(&#39;[data-del-habit]&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        state.habits = state.habits.filter(h =&gt; h.id !== btn.dataset.delHabit); saveState(); render();
+
+      }));
+
+      document.querySelectorAll(&#39;[data-del-note]&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        state.notes = state.notes.filter(n =&gt; n.id !== btn.dataset.delNote); saveState(); render(); showToast(&#39;Заметка удалена&#39;);
+
+      }));
+
+      document.querySelectorAll(&#39;[data-toggle-missed]&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        const id = btn.dataset.toggleMissed;
+
+        state.missedLectures = state.missedLectures.map(m =&gt; {
+
+          if (m.id !== id) return m;
+
+          return { ...m, status: m.status === &#39;done&#39; ? &#39;missed&#39; : &#39;done&#39; };
+
+        });
+
+        saveState(); render();
+
+      }));
+
+      document.querySelectorAll(&#39;[data-del-missed]&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        state.missedLectures = state.missedLectures.filter(m =&gt; m.id !== btn.dataset.delMissed); saveState(); render(); showToast(&#39;Удалено&#39;);
+
+      }));
+
+      document.querySelectorAll(&#39;[data-toggle-practice]&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        const id = btn.dataset.togglePractice;
+
+        state.practices = state.practices.map(p =&gt; {
+
+          if (p.id !== id) return p;
+
+          return { ...p, status: p.status === &#39;done&#39; ? &#39;pending&#39; : &#39;done&#39; };
+
+        });
+
+        saveState(); render();
+
+      }));
+
+      document.querySelectorAll(&#39;[data-del-practice]&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        state.practices = state.practices.filter(p =&gt; p.id !== btn.dataset.delPractice); saveState(); render(); showToast(&#39;Удалено&#39;);
+
+      }));
+
+    }
+
+
+
+    // Static listeners
+
+    document.querySelectorAll(&#39;.nav-btn, .mob-nav-btn&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; setTab(btn.dataset.tab)));
+
+    document.querySelectorAll(&#39;.goto-tab-btn&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; setTab(btn.dataset.gotoTab)));
+
+    document.getElementById(&#39;modal-close-btn&#39;).addEventListener(&#39;click&#39;, closeModal);
+
+    document.getElementById(&#39;modal-backdrop&#39;).addEventListener(&#39;click&#39;, e =&gt; { if (e.target.id === &#39;modal-backdrop&#39;) closeModal(); });
+
+    document.getElementById(&#39;dynamic-island&#39;).addEventListener(&#39;click&#39;, () =&gt; setTab(state.activeTab === &#39;schedule&#39; ? &#39;today&#39; : &#39;schedule&#39;));
+
+
+
+    document.getElementById(&#39;mob-prominent-add&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+
+      if (state.activeTab === &#39;schedule&#39;) openLessonModal(null);
+
+      else if (state.activeTab === &#39;expenses&#39;) openExpenseModal();
+
+      else if (state.activeTab === &#39;routine&#39;) openOutfitModal();
+
+      else openTaskModal();
+
+    });
+
+
+
+    document.getElementById(&#39;glass-slider-desktop&#39;).addEventListener(&#39;input&#39;, e =&gt; {
+
+      state.glassOpacity = Number(e.target.value); applyGlassAndTheme(); saveState();
+
+    });
+
+    document.getElementById(&#39;btn-open-settings-mobile&#39;).addEventListener(&#39;click&#39;, openGlassSettingsModal);
+
+
+
+    [&#39;btn-theme-desktop&#39;, &#39;btn-theme-mobile&#39;].forEach(id =&gt; document.getElementById(id).addEventListener(&#39;click&#39;, () =&gt; {
+
+      state.darkMode = !state.darkMode; saveState(); applyGlassAndTheme();
+
+    }));
+
+    [&#39;btn-open-import-desktop&#39;, &#39;btn-open-import-mobile&#39;].forEach(id =&gt; document.getElementById(id).addEventListener(&#39;click&#39;, openImportExportModal));
+
+
+
+    document.getElementById(&#39;btn-export-ics&#39;).addEventListener(&#39;click&#39;, exportIcs);
+
+    document.getElementById(&#39;btn-add-lesson&#39;).addEventListener(&#39;click&#39;, () =&gt; openLessonModal(null));
+
+    document.getElementById(&#39;btn-open-task-modal&#39;).addEventListener(&#39;click&#39;, openTaskModal);
+
+    document.getElementById(&#39;btn-add-expense&#39;).addEventListener(&#39;click&#39;, openExpenseModal);
+
+    document.getElementById(&#39;btn-toggle-currency&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+
+      state.currency = state.currency === &#39;₸&#39; ? &#39;₽&#39; : &#39;₸&#39;; saveState(); render();
+
+    });
+
+
+
+    document.getElementById(&#39;btn-reset-prayers&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+
+      state.prayers = state.prayers.map(p =&gt; ({ ...p, done: false })); saveState(); render(); showToast(&#39;Молитвы сброшены&#39;);
+
+    });
+
+
+
+    document.getElementById(&#39;btn-reset-screen&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+
+      state.screenTime = state.screenTime.map(x =&gt; ({ ...x, minutes: 0 })); saveState(); render(); showToast(&#39;Экранное время сброшено&#39;);
+
+    });
+
+
+
+    document.getElementById(&#39;btn-edit-screen-limit&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+
+      const hrs = (state.screenLimitMinutes / 60).toFixed(1).replace(/\.0$/, &#39;&#39;);
+
+      openModal(&#39;Лимит экранного времени&#39;, `
+
+        &lt;form id=&quot;scr-limit-form&quot; class=&quot;space-y-3&quot;&gt;
+
+          &lt;label class=&quot;block text-xs text-slate-500&quot;&gt;Сколько часов в день максимум?&lt;/label&gt;
+
+          &lt;input id=&quot;sl-hours&quot; type=&quot;number&quot; min=&quot;0.5&quot; max=&quot;24&quot; step=&quot;0.5&quot; value=&quot;${hrs}&quot; required class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;button type=&quot;submit&quot; class=&quot;ios-press w-full py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold&quot;&gt;Сохранить лимит&lt;/button&gt;
+
+        &lt;/form&gt;
+
+      `);
+
+      document.getElementById(&#39;scr-limit-form&#39;).addEventListener(&#39;submit&#39;, e =&gt; {
+
+        e.preventDefault();
+
+        state.screenLimitMinutes = Math.round(Number(document.getElementById(&#39;sl-hours&#39;).value) * 60);
+
+        saveState(); closeModal(); render(); showToast(&#39;Лимит обновлён&#39;);
+
+      });
+
+    });
+
+
+
+    document.getElementById(&#39;btn-add-screen-cat&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+
+      openModal(&#39;Новая категория времени&#39;, `
+
+        &lt;form id=&quot;scr-cat-form&quot; class=&quot;space-y-3&quot;&gt;
+
+          &lt;input id=&quot;sc-name&quot; type=&quot;text&quot; required placeholder=&quot;Например, TikTok / Telegram&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;button type=&quot;submit&quot; class=&quot;ios-press w-full py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold&quot;&gt;Добавить&lt;/button&gt;
+
+        &lt;/form&gt;
+
+      `);
+
+      document.getElementById(&#39;scr-cat-form&#39;).addEventListener(&#39;submit&#39;, e =&gt; {
+
+        e.preventDefault();
+
+        const colors = [&#39;bg-blue-500&#39;, &#39;bg-rose-500&#39;, &#39;bg-amber-500&#39;, &#39;bg-emerald-500&#39;, &#39;bg-violet-500&#39;, &#39;bg-cyan-500&#39;];
+
+        state.screenTime.push({
+
+          id: uid(&#39;s&#39;), name: document.getElementById(&#39;sc-name&#39;).value.trim(), minutes: 0,
+
+          color: colors[state.screenTime.length % colors.length]
+
+        });
+
+        saveState(); closeModal(); render(); showToast(&#39;Категория добавлена&#39;);
+
+      });
+
+    });
+
+
+
+    document.getElementById(&#39;btn-edit-outfit&#39;).addEventListener(&#39;click&#39;, openOutfitModal);
+
+    document.querySelectorAll(&#39;.sched-sub-btn&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+      state.schedSubTab = btn.dataset.schedSub; saveState(); render();
+
+    }));
+
+    document.getElementById(&#39;btn-add-missed&#39;).addEventListener(&#39;click&#39;, openMissedModal);
+
+    document.getElementById(&#39;btn-add-practice&#39;).addEventListener(&#39;click&#39;, openPracticeModal);
+
+    document.getElementById(&#39;btn-today-open-debts&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+
+      state.schedSubTab = state.practices.some(p =&gt; p.status !== &#39;done&#39;) ? &#39;practices&#39; : &#39;missed&#39;;
+
+      setTab(&#39;schedule&#39;);
+
+    });
+
+
+
+    document.getElementById(&#39;quick-task-form&#39;).addEventListener(&#39;submit&#39;, e =&gt; {
+
+      e.preventDefault();
+
+      const input = document.getElementById(&#39;quick-task-input&#39;);
+
+      const val = input.value.trim(); if (!val) return;
+
+      state.tasks.unshift({ id: uid(&#39;t&#39;), title: val, tag: &#39;Сегодня&#39;, priority: &#39;medium&#39;, due: new Date().toISOString().slice(0,10), done: false });
+
+      input.value = &#39;&#39;; saveState(); render(); showToast(&#39;Задача добавлена&#39;);
+
+    });
+
+
+
+    document.querySelectorAll(&#39;.task-filter-btn&#39;).forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+      state.taskFilter = btn.dataset.filter; render();
+
+    }));
+
+    document.getElementById(&#39;task-search-input&#39;).addEventListener(&#39;input&#39;, e =&gt; { state.taskSearch = e.target.value; render(); });
+
+
+
+    document.getElementById(&#39;btn-add-habit&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+
+      openModal(&#39;Новая привычка&#39;, `
+
+        &lt;form id=&quot;habit-form&quot; class=&quot;space-y-3&quot;&gt;
+
+          &lt;input id=&quot;hf-name&quot; type=&quot;text&quot; required placeholder=&quot;Например, чтение 20 минут&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;button type=&quot;submit&quot; class=&quot;ios-press w-full py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold&quot;&gt;Добавить&lt;/button&gt;
+
+        &lt;/form&gt;
+
+      `);
+
+      document.getElementById(&#39;habit-form&#39;).addEventListener(&#39;submit&#39;, e =&gt; {
+
+        e.preventDefault();
+
+        state.habits.push({ id: uid(&#39;h&#39;), name: document.getElementById(&#39;hf-name&#39;).value.trim(), days: [false,false,false,false,false,false,false] });
+
+        saveState(); closeModal(); render(); showToast(&#39;Привычка добавлена&#39;);
+
+      });
+
+    });
+
+
+
+    document.getElementById(&#39;btn-add-note&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+
+      openModal(&#39;Новая заметка&#39;, `
+
+        &lt;form id=&quot;note-form&quot; class=&quot;space-y-3&quot;&gt;
+
+          &lt;input id=&quot;nf-title&quot; type=&quot;text&quot; required placeholder=&quot;Заголовок&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot; /&gt;
+
+          &lt;textarea id=&quot;nf-body&quot; rows=&quot;4&quot; required placeholder=&quot;Текст заметки...&quot; class=&quot;w-full px-3.5 py-2.5 rounded-2xl text-sm bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.1]&quot;&gt;&lt;/textarea&gt;
+
+          <button type="submit" class="ios-press w-full py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Сохранить заметку</button>
+
+        </form>
+
+      `);
+
+      document.getElementById('note-form').addEventListener('submit', e => {
+
+        e.preventDefault();
+
+        state.notes.unshift({ id: uid('n'), title: document.getElementById('nf-title').value.trim(), body: document.getElementById('nf-body').value.trim(), updated: new Date().toISOString().slice(0,10) });
+
+        saveState(); closeModal(); render(); showToast('Заметка сохранена');
+
+      });
+
+    });
+
+
+
+    window.addEventListener('scroll', () => {
+
+      const tb = document.getElementById('mobile-toolbar');
+
+      if (tb) tb.classList.toggle('scrolled', window.scrollY > 12);
+
+    }, { passive: true });
+
+    window.addEventListener('resize', () => requestAnimationFrame(updateSlidingIndicators));
+
+
+
+    render();
+
+  &lt;/script&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+
